@@ -12,6 +12,12 @@ const FORM_ID = CFG.FORM_ID || '614ae13f91cbeabd6e04a3e3819c5ae7';
 // Everyone else who should get a copy of each request.
 const NOTIFY_CC = CFG.NOTIFY_CC || 'peter@glazstudios.com';
 const DASHBOARD_URL = 'https://glaz-dashboard.vercel.app/#/leads';
+// "Booking received" email to the client, through the company EmailJS account (these are public IDs, not secrets).
+const EMAILJS = {
+  publicKey: CFG.EMAILJS_PUBLIC_KEY || '2z-9ByCPCIukoXbJx',
+  service: CFG.EMAILJS_SERVICE || 'service_bmbtbgt',
+  template: CFG.EMAILJS_TEMPLATE_RECEIVED || 'template_7g0v4pa',
+};
 
 const DEMO = !SUPABASE_KEY || SUPABASE_KEY.startsWith('PASTE_');
 const sb = DEMO ? null : createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -270,10 +276,33 @@ form.addEventListener('submit', async (e) => {
   }
 
   btn.disabled = false; btn.firstElementChild.textContent = t('send');
+  if ((saved || mailed) && !DEMO) sendReceived(lead, v);
   if (saved || mailed) return showDone(lead);
   msg.className = 'msg err';
   msg.innerHTML = `${t('eSend')}<a href="mailto:${NOTIFY_EMAIL}" dir="ltr">${NOTIFY_EMAIL}</a>`;
 });
+
+// Thank-you email to the client. Never blocks the page: if it fails, the request is still sent.
+function sendReceived(lead, v) {
+  if (!lead.email || !EMAILJS.publicKey || !EMAILJS.template) return;
+  const egp = (n) => `EGP ${Number(n).toLocaleString('en-US')}`;
+  const date = new Date(lead.event_date + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const paid = v.depAmount > 0;
+  const params = {
+    to_email: lead.email, email: lead.email, client_name: lead.full_name, to_name: lead.full_name,
+    event_date: date, event_type: lead.event_type, venue: lead.venue || '',
+    package_name: fromLink.sum || lead.package_interest || 'Not chosen yet — we will help you choose',
+    extras_list: fromLink.sum && lead.package_interest && lead.package_interest !== fromLink.sum ? lead.package_interest : '',
+    total: fromLink.total ? egp(fromLink.total) : 'We confirm the price with you',
+    deposit_note: paid
+      ? `We received your deposit transfer (${egp(v.depAmount)}). We are checking it now, and we will confirm your date as soon as it is received.`
+      : 'To confirm your date, a 50% deposit is needed. We will send you the details when we contact you.',
+  };
+  fetch('https://api.emailjs.com/api/v1.0/email/send', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ service_id: EMAILJS.service, template_id: EMAILJS.template, user_id: EMAILJS.publicKey, template_params: params }),
+  }).then((r) => { if (!r.ok) r.text().then((tx) => console.warn('Booking email not sent:', tx)); }).catch((err) => console.warn('Booking email not sent:', err));
+}
 
 function showDone(lead) {
   if (WHATSAPP_NUMBER) {
