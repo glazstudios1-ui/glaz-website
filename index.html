@@ -319,6 +319,53 @@ main { background: var(--paper); box-shadow: 0 -60px 120px rgba(0,0,0,.6); }
   .js [data-reveal], .js .hero .fade, .js .split .w > span, .js .tl .r, .js .nav { opacity: 1; transform: none; transition: none; }
   .slides { transform: none; } .slide.on .media { transform: none; transition: none; }
 }
+
+/* ===== Home E: reference layout on the Glaz identity ===== */
+.emain { background: #F2EEE8; box-shadow: none; }
+.e-kick { font: 500 12px/1.6 var(--cond); letter-spacing: .32em; text-transform: uppercase; color: #6E675F; }
+.e-h { font: 400 clamp(30px, 3.4vw, 52px)/1.08 var(--mark); text-transform: uppercase; color: var(--ink); letter-spacing: .01em; }
+.e-h2 { font: 400 clamp(26px, 2.8vw, 40px)/1.1 var(--mark); text-align: center; color: var(--ink); letter-spacing: .03em; margin-bottom: clamp(30px, 4vw, 52px); }
+.e-p { font: 300 16px/1.8 var(--sans); color: #4A443E; }
+.e-link { font: 500 12px/1 var(--cond); letter-spacing: .26em; text-transform: uppercase; color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 5px; }
+.e-link:hover { color: var(--wine); }
+.e-intro { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(70px, 8vw, 120px) 0; overflow: hidden; }
+.e-side { margin: 0; width: 30%; aspect-ratio: 2 / 3; overflow: hidden; box-shadow: 0 24px 50px rgba(42,37,33,.22); }
+.e-side img { width: 100%; height: 100%; object-fit: cover; }
+.e-side.l { transform: rotate(-4deg); margin-left: -2%; } .e-side.r { transform: rotate(3deg); margin-right: -2%; }
+.js .e-side.l[data-reveal] { transform: rotate(-4deg) translateY(34px); } .js .e-side.r[data-reveal] { transform: rotate(3deg) translateY(34px); }
+.js .e-side.l[data-reveal].in { transform: rotate(-4deg); } .js .e-side.r[data-reveal].in { transform: rotate(3deg); }
+.e-mid { flex: 1; max-width: 520px; text-align: center; display: grid; justify-items: center; gap: 22px; padding: 0 5vw; }
+.e-hbh { display: flex; flex-wrap: wrap; min-height: 720px; }
+.e-hbh-pic { flex: 1 1 520px; position: relative; min-height: 720px; overflow: hidden; background: #1A1816; }
+.e-hbh-pic .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) brightness(.72); }
+.e-hbh-pic .fr { position: absolute; left: 13%; top: 13%; width: 44%; aspect-ratio: 2 / 3; object-fit: cover; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.e-vert { position: absolute; right: 3%; top: 50%; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl; font: 400 clamp(48px, 4.6vw, 72px)/.9 var(--mark); color: rgba(241,235,223,.9); white-space: nowrap; margin: 0; }
+.e-hbh-txt { flex: 1 1 420px; background: #E9DED6; display: grid; place-items: center; padding: clamp(56px, 6vw, 90px) 6vw; }
+.e-hbh-txt .in { max-width: 420px; display: grid; justify-items: center; text-align: center; gap: 22px; }
+.e-tl { list-style: none; padding: 0; margin: 0; width: 100%; border-top: 1px solid rgba(42,37,33,.2); text-align: left; }
+.e-tl li { display: flex; gap: 18px; padding: 12px 0; border-bottom: 1px solid rgba(42,37,33,.2); font-size: 14px; }
+.e-tl li span:first-child { width: 76px; flex: none; color: var(--wine); font-weight: 500; }
+.e-fb { padding: clamp(70px, 8vw, 110px) 0 clamp(40px, 5vw, 70px); }
+.e-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 3vw, 44px) clamp(8px, 1.2vw, 16px); }
+.e-card { margin: 0; display: grid; justify-items: center; text-align: center; gap: 12px; }
+.e-ph { width: 100%; aspect-ratio: 5 / 4; overflow: hidden; }
+.e-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+.e-card:hover .e-ph img { transform: scale(1.04); }
+.e-card figcaption { display: grid; justify-items: center; gap: 8px; padding: 0 6%; }
+.e-q { font: italic 400 clamp(14px, 1.5vw, 20px)/1.45 var(--disp); color: #4A443E; margin-top: 6px; }
+.e-n { font: 400 13px/1.4 var(--mark); letter-spacing: .24em; text-transform: uppercase; color: var(--ink); }
+.e-grid { padding: clamp(30px, 4vw, 60px) clamp(4px, 1vw, 10px) clamp(70px, 8vw, 120px); }
+.e-mas { --g: 4px; column-count: 3; column-gap: var(--g); }
+.e-mas img { width: 100%; height: auto; margin: 0 0 var(--g); break-inside: avoid; }
+.e-more { text-align: center; margin-top: clamp(26px, 3vw, 40px); }
+@media (min-width: 900px) { .e-mas { --g: 10px; column-count: 5; } }
+@media (max-width: 899px) {
+  .e-intro { flex-direction: column; gap: 40px; }
+  .e-side { width: 66%; } .e-side.r { align-self: flex-end; } .e-side.l { align-self: flex-start; }
+  .e-hbh-pic { min-height: 520px; } .e-vert { font-size: 62px; }
+  .e-card figcaption { padding: 0 2%; }
+  .e-n { font-size: 11px; letter-spacing: .16em; }
+}
 </style>
 </head>
 <body class="paper-ig">
@@ -359,98 +406,99 @@ main { background: var(--paper); box-shadow: 0 -60px 120px rgba(0,0,0,.6); }
   <div class="bars fade" style="--d:1.5s"><span class="cnt" id="cnt">01 / 04</span><div class="segs" id="segs"></div><button class="pause" id="pause" type="button" aria-pressed="false" aria-label="Pause the slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/><path class="i-play" d="M7 4l13 8-13 8z"/></svg></button></div>
 </section>
 
-<main id="main" class="paper">
-  <section class="d-intro" data-sec="intro" aria-labelledby="d-title">
-    <p class="lbl" data-reveal><span data-k="d.label1">Wedding photography &amp; film</span><span data-k="d.label2">Cairo, and wherever you celebrate</span></p>
-    <span class="wm g1" data-drift="-1" data-k="d.wm1" aria-hidden="true">Real days</span><span class="wm g2" data-drift="1" data-k="d.wm2" aria-hidden="true">forever</span>
-    <h2 class="d-title" id="d-title" data-reveal><span class="l1"><span data-k="d.t1">STORIES</span> <i data-k="d.t2">made from</i></span><span class="l2" data-k="d.t3">REAL DAYS</span></h2>
-    <figure class="float" data-box="f1" data-speed="-.14" style="--x:85%;--y:18%;--w:11%;--mx:74%;--my:12%;--mw:22%"><img data-img="d.float1" src="media/work/gal-08.jpg" alt=""></figure>
-  </section>
-
-  <section class="strip" data-sec="frames" aria-label="From our weddings">
-    <figure data-media="d.frame1"><img src="media/work/film-01.jpg" alt="" data-in></figure>
-    <figure data-media="work.film"><video src="media/site/packages-bg.mp4" muted autoplay loop playsinline data-in></video></figure>
-    <figure data-media="d.frame3"><img src="media/work/reel-05.jpg" alt="" data-in></figure>
-  </section>
-
-  <section class="d-about" data-sec="real about" aria-labelledby="about-h">
-    <span class="wm" data-drift="1" data-k="d.wm3" aria-hidden="true">Our story</span>
-    <div class="box" data-reveal>
-      <h2 class="disp" id="about-h" data-k="real.big">One team, the whole day</h2>
-      <p class="sub" data-k="real.kicker">Wedding photography and film, kept as it happened</p>
-      <p class="t" data-k="real.small">We photograph and film weddings as one team, from the first hour of getting ready to the last song. We don’t pose you or ask you to do it again; we keep what really happened, the people, the light and the feeling of the day.</p>
-      <a class="btn2" href="about" data-link="about" data-k="d.aboutBtn">About us</a>
+<main id="main" class="paper emain">
+  <section class="e-intro" data-sec="intro" aria-labelledby="e-intro-h">
+    <figure class="e-side l" data-reveal><img loading="lazy" decoding="async" data-img="d.float1" src="media/work/gal-11.jpg" alt=""></figure>
+    <div class="e-mid" data-reveal style="--d:.08s">
+      <p class="e-kick" data-k="d.label1">Wedding photography &amp; film</p>
+      <h2 class="e-h" id="e-intro-h"><span data-k="d.t1">STORIES</span> <span data-k="d.t2">made from</span><br><span data-k="d.t3">REAL DAYS</span></h2>
+      <p class="e-p" data-k="real.small">From the first hour of getting ready to the last song, one team photographs and films your whole day. Nothing staged, nothing missed: the people, the light and the feeling, kept as they were.</p>
+      <a class="e-link" href="about" data-link="about" data-k="d.aboutBtn">About us</a>
     </div>
+    <figure class="e-side r" data-reveal style="--d:.14s"><img loading="lazy" decoding="async" data-img="d.float2" src="media/work/gal-18.jpg" alt=""></figure>
   </section>
 
-  <section class="plan" id="your-day" data-sec="plan your-day" aria-labelledby="day-h"><div class="wrap">
-    <div class="head">
-      <p class="kick" data-reveal><span class="ch">02</span><span data-k="plan.kicker">A private link for each couple</span></p>
-      <h2 class="h2 split" id="day-h" data-reveal data-k="plan.title">Your day, written down once</h2>
-      <p class="lede" data-reveal style="--d:.15s" data-k="plan.intro">No more sending timings to five different people. After you book, you get your own link to plan the day with us.</p>
+  <section class="e-hbh" data-sec="plan your-day" aria-labelledby="e-hbh-h">
+    <div class="e-hbh-pic">
+      <img class="bg" loading="lazy" decoding="async" data-img="e.hbh.bg" src="media/work/film-03.jpg" alt="">
+      <img class="fr" loading="lazy" decoding="async" data-img="e.hbh.photo" src="media/work/gal-01.jpg" alt="" data-reveal>
+      <p class="e-vert" aria-hidden="true" data-k="e.hbh.word">HOUR BY HOUR</p>
     </div>
-    <div class="phone-wrap" data-reveal style="--d:.1s"><div class="phone" aria-hidden="true"><div class="scr">
-      <p class="k">YOUR DAY</p><h4>Hour by hour</h4>
-      <div class="tl" id="tl">
-        <div class="r" style="--i:0"><b>2:00 PM</b><span>Bride getting ready<small>Home, with mum and sisters</small></span></div>
-        <div class="r" style="--i:1"><b>3:30 PM</b><span>Groom getting ready<small>Hotel room</small></span></div>
-        <div class="r" style="--i:2"><b>5:00 PM</b><span>First look<small>Hotel garden</small></span></div>
-        <div class="r" style="--i:3"><b>6:30 PM</b><span>Ceremony<small>Church or hall</small></span></div>
-        <div class="r" style="--i:4"><b>8:30 PM</b><span>Entrance<small>Ballroom</small></span></div>
-        <div class="r" style="--i:5"><b>8:45 PM</b><span>First dance<small>Then father and daughter</small></span></div>
-        <div class="r" style="--i:6"><b>10:00 PM</b><span>Cake</span></div>
+    <div class="e-hbh-txt">
+      <div class="in" data-reveal>
+        <p class="e-kick" id="e-hbh-h" data-k="plan.kicker">Your day, written once</p>
+        <p class="e-p" data-k="plan.intro">After you book, you get a private link to plan your day with us, hour by hour. Change it whenever plans change; every camera works from the same plan, and we call you a few days before to go over it.</p>
+        <ol class="e-tl">
+          <li><span data-k="e.hbh.r.0.t">2:00 PM</span><span data-k="e.hbh.r.0.l">Getting ready</span></li>
+          <li><span data-k="e.hbh.r.1.t">6:30 PM</span><span data-k="e.hbh.r.1.l">Ceremony</span></li>
+          <li><span data-k="e.hbh.r.2.t">8:30 PM</span><span data-k="e.hbh.r.2.l">Entrance &amp; first dance</span></li>
+        </ol>
+        <a class="e-link" href="book" data-link="hbh" data-k="e.hbh.btn">Book your date</a>
       </div>
-      <p class="ex">EXAMPLE</p>
-    </div></div></div>
-    <ol class="steps" id="steps">
-      <li data-reveal><h3 data-k="plan.steps.0.title">Write your day, hour by hour</h3><p data-k="plan.steps.0.text">Where you both get ready, the ceremony, the entrance, the dances, the cake, and who to call on the day.</p></li>
-      <li data-reveal><h3 data-k="plan.steps.1.title">Change it whenever plans change</h3><p data-k="plan.steps.1.text">Open the same link any time. The latest version is the one we work from.</p></li>
-      <li data-reveal><h3 data-k="plan.steps.2.title">Every camera has the same plan</h3><p data-k="plan.steps.2.text">Each photographer and cinematographer opens the day on their phone, so nobody asks you for timings on your wedding day.</p></li>
-      <li data-reveal><h3 data-k="plan.steps.3.title">We go over it together</h3><p data-k="plan.steps.3.text">A few days before the wedding, we call you to walk through the whole day.</p></li>
-    </ol>
-  </div></section>
-
-
-  <section class="collage" data-sec="work" aria-label="Photos">
-    <figure class="float" data-box="c0" data-speed="-.06" style="--x:2%;--y:0%;--w:22%;--mx:0%;--my:0%;--mw:46%"><img loading="lazy" data-img="work.photos.0.src" src="media/work/gal-13.jpg" alt=""></figure>
-    <figure class="float" data-box="c1" data-speed=".05" style="--x:30%;--y:14%;--w:16%;--mx:54%;--my:9%;--mw:40%"><img loading="lazy" data-img="work.photos.1.src" src="media/work/gal-04.jpg" alt=""></figure>
-    <figure class="float" data-box="c2" data-speed="-.1" style="--x:56%;--y:4%;--w:26%;--mx:6%;--my:30%;--mw:62%"><img loading="lazy" data-img="work.photos.2.src" src="media/work/film-02.jpg" alt=""></figure>
-    <figure class="float" data-box="c3" data-speed=".08" style="--x:86%;--y:20%;--w:14%;--mx:72%;--my:36%;--mw:28%"><img loading="lazy" data-img="work.photos.3.src" src="media/work/gal-02.jpg" alt=""></figure>
-    <figure class="float" data-box="c4" data-speed=".04" style="--x:6%;--y:46%;--w:30%;--mx:22%;--my:54%;--mw:76%"><img loading="lazy" data-img="work.photos.4.src" src="media/work/reel-01.jpg" alt=""></figure>
-    <figure class="float" data-box="c5" data-speed="-.08" style="--x:44%;--y:52%;--w:18%;--mx:0%;--my:73%;--mw:40%"><img loading="lazy" data-img="work.photos.5.src" src="media/work/gal-10.jpg" alt=""></figure>
-    <figure class="float" data-box="c6" data-speed=".06" style="--x:68%;--y:60%;--w:30%;--mx:48%;--my:77%;--mw:52%"><img loading="lazy" data-img="work.photos.6.src" src="media/work/close-01.jpg" alt=""></figure>
-    <figure class="float" data-box="c7" data-speed="-.05" style="--x:24%;--y:78%;--w:15%;--mx:10%;--my:84%;--mw:38%"><img loading="lazy" data-img="work.photos.7.src" src="media/work/gal-16.jpg" alt=""></figure>
-  </section>
-
-  <section class="d-cov" data-sec="coverage" aria-labelledby="cov-h">
-    <figure class="pic" data-reveal><img loading="lazy" data-img="d.covImg" src="media/work/gal-05.jpg" alt=""></figure>
-    <div data-reveal style="--d:.1s">
-      <h2 class="disp" id="cov-h" data-k="d.covTitle">Choose your coverage</h2>
-      <p class="sub" data-k="d.covSub">Real, not staged · from start to end</p>
-      <ol><li data-k="d.cov.0">Photography</li><li data-k="d.cov.1">Cinematography</li><li data-k="d.cov.2">Full coverage in 4K</li><li data-k="d.cov.3">Media coverage</li><li data-k="d.cov.4">Photo booth</li></ol>
-      <a class="btn2" href="book" data-link="cov" data-k="d.covBtn">Book your date</a>
     </div>
-    <figure class="float" data-box="f2" data-speed="-.1" style="--x:88%;--y:9%;--w:8%;--mx:72%;--my:4%;--mw:23%"><img loading="lazy" data-img="d.float2" src="media/work/gal-19.jpg" alt=""></figure>
   </section>
 
-  <section class="doors" data-sec="doors" aria-label="More about us">
-    <a class="door" href="about" data-link="door1" data-reveal><img loading="lazy" data-img="d.door1Img" src="media/work/gal-17.jpg" alt=""><span class="wm" data-k="d.door1Wm" aria-hidden="true">Story</span><div><h3 data-k="d.door1Title">Made to be felt</h3><p class="sub" data-k="d.door1Sub">Who we are and how we work</p><span class="btn2" data-k="d.door1Btn">About us</span></div></a>
-    <a class="door" href="faq" data-link="door2" data-reveal style="--d:.1s"><img loading="lazy" data-img="d.door2Img" src="media/work/gal-09.jpg" alt=""><span class="wm" data-k="d.door2Wm" aria-hidden="true">Answers</span><div><h3 data-k="d.door2Title">Before you book</h3><p class="sub" data-k="d.door2Sub">Deposit, delivery, planning your day</p><span class="btn2" data-k="d.door2Btn">Questions</span></div></a>
+  <section class="e-fb" data-sec="kind words" aria-labelledby="e-fb-h">
+    <h2 class="e-h2" id="e-fb-h" data-reveal data-k="e.fbTitle">KIND WORDS</h2>
+    <div class="e-cards">
+      <figure class="e-card" data-reveal style="--d:0.00s">
+        <div class="e-ph"><img loading="lazy" decoding="async" data-img="e.fb.0.img" src="media/work/gal-20.jpg" alt=""></div>
+        <figcaption>
+          <p class="e-q" data-k="e.fb.0.q">[Their words — a real quote from this couple]</p>
+          <p class="e-n" data-k="e.fb.0.n">[BRIDE + GROOM]</p>
+        </figcaption>
+      </figure>
+      <figure class="e-card" data-reveal style="--d:0.08s">
+        <div class="e-ph"><img loading="lazy" decoding="async" data-img="e.fb.1.img" src="media/work/gal-15.jpg" alt=""></div>
+        <figcaption>
+          <p class="e-q" data-k="e.fb.1.q">[Their words — a real quote from this couple]</p>
+          <p class="e-n" data-k="e.fb.1.n">[BRIDE + GROOM]</p>
+        </figcaption>
+      </figure>
+      <figure class="e-card" data-reveal style="--d:0.00s">
+        <div class="e-ph"><img loading="lazy" decoding="async" data-img="e.fb.2.img" src="media/work/close-01.jpg" alt=""></div>
+        <figcaption>
+          <p class="e-q" data-k="e.fb.2.q">[Their words — a real quote from this couple]</p>
+          <p class="e-n" data-k="e.fb.2.n">[BRIDE + GROOM]</p>
+        </figcaption>
+      </figure>
+      <figure class="e-card" data-reveal style="--d:0.08s">
+        <div class="e-ph"><img loading="lazy" decoding="async" data-img="e.fb.3.img" src="media/work/film-03.jpg" alt=""></div>
+        <figcaption>
+          <p class="e-q" data-k="e.fb.3.q">[Their words — a real quote from this couple]</p>
+          <p class="e-n" data-k="e.fb.3.n">[BRIDE + GROOM]</p>
+        </figcaption>
+      </figure>
+    </div>
   </section>
 
-  <section class="d-end" data-sec="end book" aria-labelledby="end-h">
-    <img loading="lazy" data-img="end.image" src="media/work/gal-11.jpg" alt="" data-in>
-    <div class="txt"><h2 id="end-h" data-k="end.title">A day you’ll live twice</h2><p data-k="d.endText">Once on the day, and again every time you open your gallery.</p><a class="btn2" href="book" data-link="end" data-k="end.cta">Check your date</a></div>
+  <section class="e-grid" data-sec="work" aria-label="Wedding photos">
+    <div class="e-mas">
+      <img loading="lazy" decoding="async" data-img="grid.0" src="media/work/gal-01.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.1" src="media/work/gal-02.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.2" src="media/work/reel-02.jpg" width="2000" height="1333" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.3" src="media/work/gal-03.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.4" src="media/work/gal-04.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.5" src="media/work/gal-05.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.6" src="media/work/reel-03.jpg" width="2000" height="1333" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.7" src="media/work/gal-06.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.8" src="media/work/gal-07.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.9" src="media/work/gal-09.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.10" src="media/work/gal-10.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.11" src="media/work/reel-04.jpg" width="2000" height="1333" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.12" src="media/work/gal-12.jpg" width="1280" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.13" src="media/work/gal-13.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.14" src="media/work/gal-14.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.15" src="media/work/gal-16.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.16" src="media/work/reel-06.jpg" width="2000" height="1333" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.17" src="media/work/gal-17.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.18" src="media/work/gal-18.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+      <img loading="lazy" decoding="async" data-img="grid.19" src="media/work/gal-19.jpg" width="1067" height="1600" alt="Wedding photo by Glaz Studios">
+    </div>
+    <p class="e-more"><a class="e-link" href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener">More on Instagram</a></p>
   </section>
 </main>
 
-<section class="ig" aria-labelledby="ig-h">
-  <div class="ig-head">
-    <div><p class="kick"><span>Follow us on Instagram</span></p><h2 id="ig-h"><a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener">@glazstudios</a></h2></div>
-    <a class="cta ghost out" href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener">FOLLOW US</a>
-  </div>
-  <div class="ig-grid"><a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener" aria-label="Open our Instagram"><img loading="lazy" decoding="async" src="media/work/gal-01.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff"/></svg></a><a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener" aria-label="Open our Instagram"><img loading="lazy" decoding="async" src="media/work/gal-15.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff"/></svg></a><a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener" aria-label="Open our Instagram"><img loading="lazy" decoding="async" src="media/work/gal-02.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff"/></svg></a><a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener" aria-label="Open our Instagram"><img loading="lazy" decoding="async" src="media/work/gal-10.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff"/></svg></a><a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener" aria-label="Open our Instagram"><img loading="lazy" decoding="async" src="media/work/gal-13.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff"/></svg></a><a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener" aria-label="Open our Instagram"><img loading="lazy" decoding="async" src="media/work/gal-05.jpg" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="#fff"/></svg></a></div>
-</section>
 <footer class="foot">
   <div class="fl">
     <nav aria-label="Footer"><a href="./">HOME</a><a href="about">ABOUT</a><a href="faq">FAQ</a><a href="book">BOOK</a></nav>
@@ -635,12 +683,15 @@ main { background: var(--paper); box-shadow: 0 -60px 120px rgba(0,0,0,.6); }
 
 
   // the phone in "Your day": the day plays hour by hour
-  const tl = $('#tl'), tlRows = $$('.r', tl); let tlAt = -1, tlTimer = 0;
+  const tl = $('#tl');
+  if (tl) {
+    const tlRows = $$('.r', tl); let tlAt = -1, tlTimer = 0;
   new IntersectionObserver((es) => {
     if (es[0].isIntersecting) { tl.classList.add('go'); if (!tlTimer && !still) { const step = () => { tlRows.forEach((r) => r.classList.remove('now')); tlAt = (tlAt + 1) % tlRows.length; tlRows[tlAt].classList.add('now'); }; setTimeout(step, 900); tlTimer = setInterval(step, 1700); } }
     else { clearInterval(tlTimer); tlTimer = 0; }
   }, { threshold: .3 }).observe(tl);
   if (still) tl.classList.add('go');
+  }
 
   const rio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
   const watchReveals = () => { $$('[data-reveal]:not(.in)').forEach((el) => rio.observe(el)); };
@@ -660,10 +711,10 @@ main { background: var(--paper); box-shadow: 0 -60px 120px rgba(0,0,0,.6); }
     // hero sinks back as the page rises over it
     if (y < hb * 1.1) { const p = clamp(y / hb); slidesEl.style.transform = root.classList.contains('ready') ? `scale(${1 - p * .07})` : ''; slidesEl.style.opacity = String(1 - p * .6); copy.style.transform = `translateY(${-p * 80}px)`; copy.style.opacity = String(1 - p * 1.4); }
     // "Your day": the step in the middle of the screen is lit
-    if (!phone) {
+    if (!phone && steps) {
       const sr = steps.getBoundingClientRect();
       if (sr.top < vh && sr.bottom > 0) { steps.classList.add('live'); let best = 0, bd = 1e9; const lis = $$('li', steps); lis.forEach((li, i) => { const r = li.getBoundingClientRect(); const d = Math.abs(r.top + r.height / 2 - vh * .5); if (d < bd) { bd = d; best = i; } }); lis.forEach((li, i) => li.classList.toggle('act', i === best)); }
-    } else steps.classList.remove('live');
+    } else if (steps) steps.classList.remove('live');
     // photos float at different speeds
     $$('[data-speed]').forEach((el) => { if (EDIT.on) { el.style.transform = ''; el.dataset.ty = 0; return; } const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return; const o = el.getBoundingClientRect().top - (parseFloat(el.dataset.ty) || 0) + el.offsetHeight / 2 - vh / 2; const ty = -o * Number(el.dataset.speed) * (phone ? .45 : 1); el.dataset.ty = ty; el.style.transform = `translate3d(0, ${ty}px, 0)`; });
     // pictures move slowly inside their frames
