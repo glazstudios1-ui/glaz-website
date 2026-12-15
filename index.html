@@ -84,7 +84,7 @@ let feats = [];
 function layout() {
   vw = innerWidth; vh = innerHeight;
   const phone = vw < 700;
-  gap = phone ? 5 : 9;
+  gap = 0;
   colW = phone ? Math.round((vw - gap * 2) / 2.55) : Math.round(Math.min(300, Math.max(210, vw / 6.4)));
   const span = phone ? 2 : 3;
   const cols = Math.max(span + 3, Math.ceil(vw / (colW + gap)) + 2);
