@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our work — Glaz Studios</title>
+<meta name="description" content="Wedding films and photographs by Glaz Studios, Cairo.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Barlow+Condensed:wght@400;500&family=Barlow:wght@300;400&display=swap">
+<link rel="stylesheet" href="glaz.css">
+<style>
+main { padding: calc(130px + env(safe-area-inset-top)) var(--gut) clamp(60px, 8vw, 120px); max-width: 1700px; margin: 0 auto; }
+.wk-h { font: 300 clamp(54px, 8vw, 128px)/.95 var(--title); letter-spacing: -.02em; color: var(--bright); }
+.wk-h em { font-style: italic; color: var(--warm); }
+.tabs { display: flex; gap: 28px; margin: clamp(26px, 4vw, 44px) 0 clamp(26px, 3vw, 36px); border-bottom: 1px solid var(--line); }
+.tabs button { background: none; border: 0; padding: 0 0 14px; margin-bottom: -1px; cursor: pointer; font: 500 13px/1 var(--cond); letter-spacing: .26em; color: var(--muted); border-bottom: 1px solid transparent; }
+.tabs button[aria-selected="true"] { color: var(--bright); border-bottom-color: var(--bright); }
+.tabs small { font-size: 11px; letter-spacing: .1em; margin-left: 6px; opacity: .7; }
+
+.films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1vw, 14px); }
+.film { position: relative; display: block; width: 100%; border: 0; padding: 0; background: #0E0E0D; cursor: pointer; overflow: hidden; aspect-ratio: 16 / 9; }
+.film.tall { aspect-ratio: 9 / 16; }
+.film img, .film video { width: 100%; height: 100%; object-fit: cover; }
+.film .play { position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border: 1px solid rgba(241,235,223,.7); border-radius: 50%; background: rgba(0,0,0,.25); }
+.film .play::after { content: ''; position: absolute; left: 26px; top: 21px; border-left: 16px solid #F1EBDF; border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.film span.tt { position: absolute; left: 16px; bottom: 14px; font: 500 12px/1 var(--cond); letter-spacing: .24em; color: var(--bright); text-transform: uppercase; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+
+.photos { columns: 4 260px; column-gap: clamp(6px, .8vw, 12px); }
+.photos button { display: block; width: 100%; border: 0; padding: 0; margin: 0 0 clamp(6px, .8vw, 12px); background: #0E0E0D; cursor: zoom-in; break-inside: avoid; }
+.photos img { width: 100%; height: auto; }
+.empty { color: var(--muted); padding: 40px 0; }
+[hidden] { display: none !important; }
+
+@media (max-width: 760px) {
+  main { padding-top: calc(118px + env(safe-area-inset-top)); }
+  .films { grid-template-columns: minmax(0, 1fr); }
+  .photos { columns: 2; column-gap: 5px; }
+  .photos button { margin-bottom: 5px; }
+  .film .play { width: 54px; height: 54px; margin: -27px 0 0 -27px; } .film .play::after { left: 22px; top: 17px; border-left-width: 13px; border-top-width: 9px; border-bottom-width: 9px; }
+}
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="./" aria-label="Glaz Studios, home">GLAZ STUDIOS</a>
+  <nav class="links" aria-label="Main"><a href="work" aria-current="page">OUR WORK</a><a href="about">ABOUT</a><a class="book" href="book">BOOKING</a></nav>
+</header>
+
+<main>
+  <h1 class="wk-h">Our <em>work</em></h1>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="t-photos" aria-selected="true" aria-controls="photos">PHOTOGRAPHS<small id="n-photos"></small></button>
+    <button type="button" role="tab" id="t-films" aria-selected="false" aria-controls="films">FILMS<small id="n-films"></small></button>
+  </div>
+  <section id="photos" class="photos" role="tabpanel" aria-labelledby="t-photos"></section>
+  <section id="films" class="films" role="tabpanel" aria-labelledby="t-films" hidden></section>
+</main>
+
+<footer class="foot">
+  <a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+  <a href="mailto:info@glazstudios.com">INFO@GLAZSTUDIOS.COM</a>
+</footer>
+
+<script src="glaz.js" defer></script>
+<script type="module">
+import { shape, published } from './site-data.js';
+import { open as openView } from './viewer.js';
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function draw(C) {
+  const { films, photos } = C.ourwork;
+  $('#n-photos').textContent = photos.length; $('#n-films').textContent = films.length;
+  $('#t-films').hidden = !films.length;
+  $('#photos').innerHTML = photos.map((p, i) => `<button type="button" data-i="${i}" aria-label="Open photo ${i + 1}"><img src="${esc(p.thumb || p.src)}" alt="A wedding by Glaz Studios" loading="lazy" decoding="async"${p.r ? ` width="600" height="${Math.round(600 * p.r)}"` : ''}></button>`).join('') || '<p class="empty">Photos are coming soon.</p>';
+  $('#films').innerHTML = films.map((f, i) => `<button type="button" class="film${f.r > 1 ? ' tall' : ''}" data-f="${i}" aria-label="Play ${esc(f.title || 'film ' + (i + 1))}">
+      ${f.poster ? `<img src="${esc(f.poster)}" alt="" loading="lazy">` : `<video src="${esc(f.video)}#t=0.1" muted playsinline preload="metadata"></video>`}
+      <i class="play" aria-hidden="true"></i>${f.title ? `<span class="tt">${esc(f.title)}</span>` : ''}</button>`).join('');
+  $('#photos').onclick = (e) => { const b = e.target.closest('[data-i]'); if (b) openView(photos, Number(b.dataset.i)); };
+  $('#films').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) openView(films, Number(b.dataset.f)); };
+}
+document.querySelector('.tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[role=tab]'); if (!b) return;
+  document.querySelectorAll('[role=tab]').forEach((t) => { const on = t === b; t.setAttribute('aria-selected', String(on)); document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
+});
+draw(shape(await published()));
+</script>
+</body>
+</html>

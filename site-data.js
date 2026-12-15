@@ -1,0 +1,60 @@
+// Glaz Studios — the content of the Home photo wall and the Our work page.
+// The dashboard (Website) edits these; what is published there replaces them.
+// A photo:  { src, thumb, r }            (thumb = small copy for the wall, r = height ÷ width)
+// A film:   { video, poster, full, r }   (video = small silent loop for the wall, full = the film itself)
+import { SUPABASE_URL, SUPABASE_KEY } from './config.js';
+
+export const DEFAULT = {
+  wall: [{"src":"media/temp/04.jpg","thumb":"media/wall/temp-04.jpg","r":0.667},{"src":"media/work/reel-02.jpg","thumb":"media/wall/work-reel-02.jpg","r":0.666},{"video":"media/wall/v1.mp4","poster":"media/wall/v1.jpg","full":"media/site/hero-1-mobile.mp4","r":1.778},{"src":"media/work/gal-15.jpg","thumb":"media/wall/work-gal-15.jpg","r":1.5},{"src":"media/work/gal-16.jpg","thumb":"media/wall/work-gal-16.jpg","r":1.5},{"src":"media/work/gal-11.jpg","thumb":"media/wall/work-gal-11.jpg","r":1.5},{"src":"media/site/hero-2.jpg","thumb":"media/wall/site-hero-2.jpg","r":0.666},{"src":"media/work/gal-12.jpg","thumb":"media/wall/work-gal-12.jpg","r":1.25},{"src":"media/work/gal-17.jpg","thumb":"media/wall/work-gal-17.jpg","r":1.5},{"src":"media/temp/13.jpg","thumb":"media/wall/temp-13.jpg","r":0.667},{"src":"media/temp/08.jpg","thumb":"media/wall/temp-08.jpg","r":1.495},{"src":"media/work/film-02.jpg","thumb":"media/wall/work-film-02.jpg","r":0.667},{"src":"media/temp/11.jpg","thumb":"media/wall/temp-11.jpg","r":1.5},{"video":"media/wall/v3.mp4","poster":"media/wall/v3.jpg","full":"media/site/hero-1.mp4","r":0.5625},{"src":"media/temp/09.jpg","thumb":"media/wall/temp-09.jpg","r":1.495},{"src":"media/work/gal-09.jpg","thumb":"media/wall/work-gal-09.jpg","r":1.5},{"src":"media/work/gal-01.jpg","thumb":"media/wall/work-gal-01.jpg","r":1.5},{"src":"media/work/close-01.jpg","thumb":"media/wall/work-close-01.jpg","r":0.666},{"src":"media/work/gal-20.jpg","thumb":"media/wall/work-gal-20.jpg","r":1.5},{"src":"media/work/gal-13.jpg","thumb":"media/wall/work-gal-13.jpg","r":1.5},{"src":"media/temp/01.jpg","thumb":"media/wall/temp-01.jpg","r":0.667},{"src":"media/temp/19.jpg","thumb":"media/wall/temp-19.jpg","r":0.669},{"src":"media/work/film-03.jpg","thumb":"media/wall/work-film-03.jpg","r":0.667},{"src":"media/temp/02.jpg","thumb":"media/wall/temp-02.jpg","r":0.667},{"src":"media/site/hero-4.jpg","thumb":"media/wall/site-hero-4.jpg","r":0.667},{"src":"media/temp/10.jpg","thumb":"media/wall/temp-10.jpg","r":0.667},{"video":"media/wall/v2.mp4","poster":"media/wall/v2.jpg","full":"media/site/hero-mobile.mp4","r":1.778},{"src":"media/temp/18.jpg","thumb":"media/wall/temp-18.jpg","r":1.5},{"src":"media/work/gal-19.jpg","thumb":"media/wall/work-gal-19.jpg","r":1.5},{"src":"media/work/gal-02.jpg","thumb":"media/wall/work-gal-02.jpg","r":1.5},{"src":"media/temp/16.jpg","thumb":"media/wall/temp-16.jpg","r":0.669},{"src":"media/work/gal-18.jpg","thumb":"media/wall/work-gal-18.jpg","r":1.5},{"src":"media/temp/15.jpg","thumb":"media/wall/temp-15.jpg","r":0.667},{"src":"media/work/gal-08.jpg","thumb":"media/wall/work-gal-08.jpg","r":1.5},{"src":"media/work/reel-03.jpg","thumb":"media/wall/work-reel-03.jpg","r":0.666},{"src":"media/temp/06.jpg","thumb":"media/wall/temp-06.jpg","r":0.669},{"src":"media/temp/07.jpg","thumb":"media/wall/temp-07.jpg","r":0.667},{"src":"media/work/gal-06.jpg","thumb":"media/wall/work-gal-06.jpg","r":1.5},{"src":"media/work/gal-03.jpg","thumb":"media/wall/work-gal-03.jpg","r":1.5},{"video":"media/wall/v4.mp4","poster":"media/wall/v4.jpg","full":"media/site/hero.mp4","r":0.5625},{"src":"media/work/gal-14.jpg","thumb":"media/wall/work-gal-14.jpg","r":1.5},{"src":"media/temp/12.jpg","thumb":"media/wall/temp-12.jpg","r":0.667},{"src":"media/work/film-01.jpg","thumb":"media/wall/work-film-01.jpg","r":0.667},{"src":"media/temp/17.jpg","thumb":"media/wall/temp-17.jpg","r":0.667},{"src":"media/temp/03.jpg","thumb":"media/wall/temp-03.jpg","r":0.667},{"src":"media/work/gal-07.jpg","thumb":"media/wall/work-gal-07.jpg","r":1.5},{"src":"media/temp/14.jpg","thumb":"media/wall/temp-14.jpg","r":0.667},{"src":"media/work/gal-05.jpg","thumb":"media/wall/work-gal-05.jpg","r":1.5},{"src":"media/work/gal-04.jpg","thumb":"media/wall/work-gal-04.jpg","r":1.5},{"src":"media/work/reel-01.jpg","thumb":"media/wall/work-reel-01.jpg","r":0.666},{"src":"media/temp/05.jpg","thumb":"media/wall/temp-05.jpg","r":0.667},{"src":"media/work/gal-10.jpg","thumb":"media/wall/work-gal-10.jpg","r":1.5},{"src":"media/temp/00.jpg","thumb":"media/wall/temp-00.jpg","r":0.667}],
+  ourwork: {
+    films: [{"video":"media/site/hero-1.mp4","poster":"media/site/hero-1-poster.jpg","title":"Wedding film","r":0.5625},{"video":"media/site/hero.mp4","poster":"media/site/hero-poster.jpg","title":"Wedding film","r":0.5625}],
+    photos: [{"src":"media/temp/04.jpg","thumb":"media/wall/temp-04.jpg","r":0.667},{"src":"media/work/reel-02.jpg","thumb":"media/wall/work-reel-02.jpg","r":0.666},{"src":"media/work/gal-15.jpg","thumb":"media/wall/work-gal-15.jpg","r":1.5},{"src":"media/work/gal-16.jpg","thumb":"media/wall/work-gal-16.jpg","r":1.5},{"src":"media/work/gal-11.jpg","thumb":"media/wall/work-gal-11.jpg","r":1.5},{"src":"media/site/hero-2.jpg","thumb":"media/wall/site-hero-2.jpg","r":0.666},{"src":"media/work/gal-12.jpg","thumb":"media/wall/work-gal-12.jpg","r":1.25},{"src":"media/work/gal-17.jpg","thumb":"media/wall/work-gal-17.jpg","r":1.5},{"src":"media/temp/13.jpg","thumb":"media/wall/temp-13.jpg","r":0.667},{"src":"media/temp/08.jpg","thumb":"media/wall/temp-08.jpg","r":1.495},{"src":"media/work/film-02.jpg","thumb":"media/wall/work-film-02.jpg","r":0.667},{"src":"media/temp/11.jpg","thumb":"media/wall/temp-11.jpg","r":1.5},{"src":"media/temp/09.jpg","thumb":"media/wall/temp-09.jpg","r":1.495},{"src":"media/work/gal-09.jpg","thumb":"media/wall/work-gal-09.jpg","r":1.5},{"src":"media/work/gal-01.jpg","thumb":"media/wall/work-gal-01.jpg","r":1.5},{"src":"media/work/close-01.jpg","thumb":"media/wall/work-close-01.jpg","r":0.666},{"src":"media/work/gal-20.jpg","thumb":"media/wall/work-gal-20.jpg","r":1.5},{"src":"media/work/gal-13.jpg","thumb":"media/wall/work-gal-13.jpg","r":1.5},{"src":"media/temp/01.jpg","thumb":"media/wall/temp-01.jpg","r":0.667},{"src":"media/temp/19.jpg","thumb":"media/wall/temp-19.jpg","r":0.669},{"src":"media/work/film-03.jpg","thumb":"media/wall/work-film-03.jpg","r":0.667},{"src":"media/temp/02.jpg","thumb":"media/wall/temp-02.jpg","r":0.667},{"src":"media/site/hero-4.jpg","thumb":"media/wall/site-hero-4.jpg","r":0.667},{"src":"media/temp/10.jpg","thumb":"media/wall/temp-10.jpg","r":0.667},{"src":"media/temp/18.jpg","thumb":"media/wall/temp-18.jpg","r":1.5},{"src":"media/work/gal-19.jpg","thumb":"media/wall/work-gal-19.jpg","r":1.5},{"src":"media/work/gal-02.jpg","thumb":"media/wall/work-gal-02.jpg","r":1.5},{"src":"media/temp/16.jpg","thumb":"media/wall/temp-16.jpg","r":0.669},{"src":"media/work/gal-18.jpg","thumb":"media/wall/work-gal-18.jpg","r":1.5},{"src":"media/temp/15.jpg","thumb":"media/wall/temp-15.jpg","r":0.667},{"src":"media/work/gal-08.jpg","thumb":"media/wall/work-gal-08.jpg","r":1.5},{"src":"media/work/reel-03.jpg","thumb":"media/wall/work-reel-03.jpg","r":0.666},{"src":"media/temp/06.jpg","thumb":"media/wall/temp-06.jpg","r":0.669},{"src":"media/temp/07.jpg","thumb":"media/wall/temp-07.jpg","r":0.667},{"src":"media/work/gal-06.jpg","thumb":"media/wall/work-gal-06.jpg","r":1.5},{"src":"media/work/gal-03.jpg","thumb":"media/wall/work-gal-03.jpg","r":1.5},{"src":"media/work/gal-14.jpg","thumb":"media/wall/work-gal-14.jpg","r":1.5},{"src":"media/temp/12.jpg","thumb":"media/wall/temp-12.jpg","r":0.667},{"src":"media/work/film-01.jpg","thumb":"media/wall/work-film-01.jpg","r":0.667},{"src":"media/temp/17.jpg","thumb":"media/wall/temp-17.jpg","r":0.667},{"src":"media/temp/03.jpg","thumb":"media/wall/temp-03.jpg","r":0.667},{"src":"media/work/gal-07.jpg","thumb":"media/wall/work-gal-07.jpg","r":1.5},{"src":"media/temp/14.jpg","thumb":"media/wall/temp-14.jpg","r":0.667},{"src":"media/work/gal-05.jpg","thumb":"media/wall/work-gal-05.jpg","r":1.5},{"src":"media/work/gal-04.jpg","thumb":"media/wall/work-gal-04.jpg","r":1.5},{"src":"media/work/reel-01.jpg","thumb":"media/wall/work-reel-01.jpg","r":0.666},{"src":"media/temp/05.jpg","thumb":"media/wall/temp-05.jpg","r":0.667},{"src":"media/work/gal-10.jpg","thumb":"media/wall/work-gal-10.jpg","r":1.5},{"src":"media/temp/00.jpg","thumb":"media/wall/temp-00.jpg","r":0.667}]
+  }
+};
+
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const isVid = (p) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(p || '');
+// Photos that live in this website get their small copy from media/wall
+const smallOf = (src) => { const m = /^media\/(work|temp)\/([\w-]+\.jpg)$/.exec(src || ''); return m ? `media/wall/${m[1]}-${m[2]}` : ''; };
+export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
+  if (typeof x === 'string') x = isVid(x) ? { video: x } : { src: x };
+  if (!isObj(x)) return null;
+  const r = Number(x.r) > 0.2 && Number(x.r) < 5 ? Number(x.r) : 0;
+  if (x.video) return { video: x.video, poster: x.poster || '', full: x.full || x.video, title: x.title || '', r };
+  if (x.src) return { src: x.src, thumb: x.thumb || smallOf(x.src) || x.src, r };
+  return null;
+}).filter(Boolean);
+
+export function shape(c) {
+  const out = { wall: clean(DEFAULT.wall), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
+  if (!isObj(c)) return out;
+  if (Array.isArray(c.wall) && c.wall.length) out.wall = clean(c.wall);
+  if (isObj(c.ourwork)) {
+    if (Array.isArray(c.ourwork.films)) out.ourwork.films = clean(c.ourwork.films);
+    if (Array.isArray(c.ourwork.photos) && c.ourwork.photos.length) out.ourwork.photos = clean(c.ourwork.photos);
+  }
+  return out;
+}
+
+// What is published from the dashboard (null when nothing is, or the network is slow)
+export async function published(wait = 1800) {
+  const get = (async () => {
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/site_content?select=content&id=eq.home`, { headers: { apikey: SUPABASE_KEY } });
+      if (!r.ok) return null;
+      const rows = await r.json();
+      return rows[0] && isObj(rows[0].content) ? rows[0].content : null;
+    } catch { return null; }
+  })();
+  return Promise.race([get, new Promise((res) => setTimeout(() => res(null), wait))]);
+}
+
+// Height ÷ width of any photo or film we were not told about
+export function measure(items, wait = 2500) {
+  return Promise.all(items.map((it) => (it.r ? null : new Promise((res) => {
+    const done = (w, h) => { it.r = w && h ? h / w : 1.4; res(); };
+    const t = setTimeout(() => done(0, 0), wait);
+    if (it.video && !it.poster) { const v = document.createElement('video'); v.muted = true; v.preload = 'metadata'; v.onloadedmetadata = () => { clearTimeout(t); done(v.videoWidth, v.videoHeight); }; v.onerror = () => { clearTimeout(t); done(0, 0); }; v.src = it.video; }
+    else { const i = new Image(); i.onload = () => { clearTimeout(t); done(i.naturalWidth, i.naturalHeight); }; i.onerror = () => { clearTimeout(t); done(0, 0); }; i.src = it.poster || it.thumb || it.src; }
+  }))));
+}
