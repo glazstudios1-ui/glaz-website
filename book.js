@@ -84,7 +84,7 @@ const pad = (n) => String(n).padStart(2, '0');
 const now = new Date();
 const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 form.event_date.min = todayStr;
-$('#yr').textContent = now.getFullYear();
+{ const yr = $('#yr'); if (yr) yr.textContent = now.getFullYear(); }
 
 // Pre-select a package from the link, e.g. /book?package=Gold
 const qs = new URLSearchParams(location.search);

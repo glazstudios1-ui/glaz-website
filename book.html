@@ -18,116 +18,118 @@
 </script>
 <link rel="stylesheet" href="glaz.css">
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #000; --panel: #0C0C0B; --field: #121211; --text: #D8D2C7; --bright: #F1EBDF; --muted: #8A847B; --warm: #E8DCC2; --line: rgba(216,210,199,.16); --bad: #E0705F; --good: #9DBB8E;
-  --title: 'Cormorant Garamond', Georgia, serif; --cond: 'Barlow Condensed', 'Arial Narrow', sans-serif; --sans: 'Barlow', system-ui, sans-serif; --mark: 'Bodoni Moda', Didot, 'Bodoni 72', serif;
-  --gut: clamp(18px, 4vw, 64px); --ease: cubic-bezier(.16, 1, .3, 1); --wipe: cubic-bezier(.77, 0, .18, 1);
-}
-* { box-sizing: border-box; }
-html { background: var(--bg); -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 300 16px/1.65 var(--sans); overflow-x: clip; -webkit-font-smoothing: antialiased; }
-a { color: inherit; } h1, h2, h3 { font-weight: 400; margin: 0; } p, ol, ul { margin: 0; }
-button, input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: 1px solid var(--warm); outline-offset: 3px; }
-.kick { display: flex; align-items: center; gap: 14px; font: 500 12px/1.3 var(--cond); letter-spacing: .32em; text-transform: uppercase; color: rgba(241,235,223,.75); }
-.kick .ch { color: var(--warm); letter-spacing: .12em; }
-.kick .ch::after { content: ''; display: inline-block; width: 34px; height: 1px; background: currentColor; opacity: .5; vertical-align: middle; margin-left: 14px; }
+/* Booking — black, editorial, zero-gap photos like the home page. No animations. */
+.bk { display: grid; grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); min-height: 100svh; }
 
+/* left: the photos and the promise */
+.side { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0E0E0D; }
+.mos { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.15fr 1fr .9fr; gap: 0; }
+.mos i { position: relative; overflow: hidden; background: #0E0E0D; }
+.mos i:nth-child(1) { grid-row: span 2; }
+.mos img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
+.mos img.ok { opacity: 1; }
+.side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.65) 0, rgba(0,0,0,.15) 22%, rgba(0,0,0,.2) 45%, rgba(0,0,0,.88) 78%, #000); pointer-events: none; }
+.promise { position: absolute; left: var(--gut); right: var(--gut); bottom: clamp(30px, 5vh, 56px); z-index: 2; }
+.kick { font: 500 12px/1 var(--cond); letter-spacing: .34em; color: var(--warm); margin: 0 0 18px; }
+.bk h1 { font: 300 clamp(52px, 5.6vw, 96px)/.92 var(--title); letter-spacing: -.02em; color: var(--bright); margin: 0; }
+.bk h1 em { font-style: italic; color: var(--warm); }
+.lead { max-width: 30em; margin: 18px 0 0; font-size: 16px; color: rgba(241,235,223,.8); }
+.steps { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(241,235,223,.22); }
+.steps li { padding: 14px 14px 0 0; }
+.steps b { display: block; font: 500 11px/1.3 var(--cond); letter-spacing: .24em; color: var(--bright); text-transform: uppercase; }
+.steps span { display: block; font: 300 13.5px/1.45 var(--sans); color: rgba(241,235,223,.68); margin-top: 6px; }
+.steps em { font: 300 italic 22px/1 var(--title); color: var(--warm); display: block; margin-bottom: 8px; }
 
+/* right: the form */
+.formcol { padding: calc(120px + env(safe-area-inset-top)) clamp(22px, 5vw, 96px) clamp(60px, 8vw, 110px); max-width: 860px; width: 100%; box-sizing: border-box; }
+.formcol h2 { font: 300 clamp(34px, 3.2vw, 48px)/1 var(--title); color: var(--bright); margin: 0; }
+.formcol .sub { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; }
+.picked { margin: 26px 0 0; padding: 18px 20px; border: 1px solid rgba(232,220,194,.35); }
+.picked .k { margin: 0; font: 500 11px/1 var(--cond); letter-spacing: .26em; color: var(--warm); text-transform: uppercase; }
+.picked .v { margin: 8px 0 0; color: var(--bright); }
+.picked .t { margin: 6px 0 0; color: var(--bright); font: 400 22px/1.2 var(--title); } .picked .t small { font: 300 13px var(--sans); color: var(--muted); }
 
-/* ---------- Page ---------- */
-.bk { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); min-height: 100svh; }
-.side { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 26px; padding: 0 var(--gut) clamp(40px, 7vh, 80px); }
-.side .ph { position: absolute; inset: 0; background: url("media/work/gal-09.jpg") 50% 35% / cover; transform: scale(1.12); transition: transform 2.8s var(--ease); }
-.ready .side .ph { transform: none; }
-.side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.4) 30%, rgba(0,0,0,.9) 72%, #000); }
-.side > *:not(.ph) { position: relative; z-index: 1; }
-.side h1 { font: 300 clamp(58px, 7.4vw, 124px)/.9 var(--title); letter-spacing: -.025em; color: var(--bright); max-width: 8ch; }
-.side .lead { color: rgba(241,235,223,.82); max-width: 40ch; }
-.how { list-style: none; padding: 0; display: grid; gap: 0; border-top: 1px solid rgba(241,235,223,.2); max-width: 520px; }
-.how li { display: grid; grid-template-columns: 46px 1fr; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(241,235,223,.2); }
-.how span { font: 300 24px/1 var(--title); color: var(--warm); }
-.how b { display: block; font: 500 12px/1.4 var(--cond); letter-spacing: .22em; text-transform: uppercase; color: var(--bright); }
-.how p { color: rgba(216,210,199,.75); font-size: 14px; margin-top: 2px; }
-.js .up { opacity: 0; transform: translateY(26px); transition: opacity 1s ease, transform 1.2s var(--ease); transition-delay: var(--d, 0s); }
-.ready .up { opacity: 1; transform: none; }
+.part { margin-top: clamp(40px, 5vw, 56px); }
+.part > h3 { display: flex; align-items: baseline; gap: 14px; margin: 0 0 6px; padding-bottom: 14px; border-bottom: 1px solid var(--line);
+  font: 500 12.5px/1 var(--cond); letter-spacing: .3em; color: var(--bright); text-transform: uppercase; }
+.part > h3 span { font: 300 italic 26px/1 var(--title); letter-spacing: 0; color: var(--warm); text-transform: none; }
+.part > h3 i { margin-left: auto; font: 300 13px var(--sans); letter-spacing: 0; text-transform: none; color: var(--muted); }
+.part > p { margin: 14px 0 0; font-size: 15px; color: var(--muted); }
 
-.formcol { padding: calc(130px + env(safe-area-inset-top)) var(--gut) clamp(70px, 9vw, 120px); max-width: 760px; width: 100%; }
-.formcol h2 { font: 300 clamp(36px, 3.6vw, 54px)/1 var(--title); color: var(--bright); }
-.formcol .sub { color: var(--muted); margin: 14px 0 40px; max-width: 46ch; }
-.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
-.field { display: flex; flex-direction: column; gap: 4px; padding: 18px 0 6px; position: relative; font: 500 11px/1.4 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(18px, 2.4vw, 34px); }
+.field { display: flex; flex-direction: column; padding-top: 22px; }
 .field.full { grid-column: 1 / -1; }
-.field em { color: var(--warm); font-style: normal; }
-.field i { font-style: normal; letter-spacing: .1em; text-transform: none; font-family: var(--sans); font-weight: 300; }
-.field > span { display: inline; }
-input, select, textarea { width: 100%; background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 12px 0 12px; font: 300 18px/1.4 var(--sans); letter-spacing: 0; text-transform: none; color: var(--bright); outline: none; transition: border-color .3s; -webkit-appearance: none; appearance: none; }
-textarea { resize: vertical; min-height: 92px; }
-input::placeholder, textarea::placeholder { color: #5d5a54; }
-input:focus, select:focus, textarea:focus { border-color: var(--warm); }
-select { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E8DCC2' stroke-width='1.2'/%3E%3C/svg%3E") right 4px center no-repeat; padding-right: 26px; cursor: pointer; }
-select option { background: #111; color: var(--bright); }
-input[type="date"] { color-scheme: dark; min-height: 51px; }
-input[type="file"] { font-size: 14px; padding: 12px 0; }
-input[type="file"]::file-selector-button { font: 500 11px/1 var(--cond); letter-spacing: .2em; text-transform: uppercase; color: var(--bright); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; margin-right: 14px; cursor: pointer; }
-.invalid, input.invalid, select.invalid, textarea.invalid { border-color: var(--bad) !important; }
-.err { color: var(--bad); font: 300 13px/1.4 var(--sans); letter-spacing: 0; text-transform: none; min-height: 0; }
-.err:empty { display: none; }
-.hint { margin-top: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; font: 300 13px/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--text); }
-.hint[hidden] { display: none; }
-.hint b { color: var(--warm); font-weight: 400; }
+.field > span { font: 500 11px/1 var(--cond); letter-spacing: .26em; color: var(--muted); text-transform: uppercase; }
+.field > span em { font-style: normal; color: var(--warm); } .field > span i { font-style: normal; letter-spacing: .1em; text-transform: none; opacity: .75; }
+.field input, .field select, .field textarea {
+  appearance: none; -webkit-appearance: none; width: 100%; box-sizing: border-box; margin-top: 10px; padding: 10px 0 12px;
+  background: transparent; border: 0; border-bottom: 1px solid rgba(216,210,199,.28); border-radius: 0;
+  font: 300 17px/1.4 var(--sans); color: var(--bright); outline: none; transition: border-color .2s; }
+.field textarea { resize: vertical; min-height: 86px; }
+.field select { background-image: linear-gradient(45deg, transparent 50%, #8A847B 50%), linear-gradient(-45deg, transparent 50%, #8A847B 50%);
+  background-position: calc(100% - 10px) 52%, calc(100% - 5px) 52%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 26px; cursor: pointer; }
+.field select option { background: #111; color: #F1EBDF; }
+.field input::placeholder, .field textarea::placeholder { color: rgba(216,210,199,.32); }
+.field input:focus, .field select:focus, .field textarea:focus { border-bottom-color: var(--warm); }
+.field input[type=date] { color-scheme: dark; min-height: 47px; }
+.field input[type=file] { border-bottom-style: dashed; font-size: 14px; color: var(--muted); }
+.field input[type=file]::file-selector-button { font: 500 11px/1 var(--cond); letter-spacing: .2em; color: #000; background: var(--bright); border: 0; padding: 9px 14px; margin-right: 12px; border-radius: 999px; cursor: pointer; }
+.field .invalid, .field input.invalid, .field select.invalid { border-bottom-color: var(--bad); }
+.err { min-height: 0; color: var(--bad); font-size: 13px; margin-top: 6px; } .err:empty { display: none; }
+.hint { color: var(--warm); font-size: 13.5px; margin-top: 8px; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.picked { border: 1px solid var(--line); border-left: 2px solid var(--warm); padding: 16px 18px; margin: 0 0 26px; border-radius: 0 10px 10px 0; background: rgba(232,220,194,.04); }
-.picked[hidden] { display: none; }
-.picked .k { font: 500 11px/1 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
-.picked .v { margin-top: 6px; color: var(--bright); }
-.picked .t { margin-top: 10px; font: 300 26px/1.1 var(--title); color: var(--bright); }
-.picked .t small { font: 300 12px var(--sans); color: var(--muted); }
-.box { margin-top: 44px; padding: 26px clamp(18px, 3vw, 30px); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
-.box h3 { font: 300 28px/1.1 var(--title); color: var(--bright); }
-.box h3 i { font-style: italic; color: var(--muted); font-size: 20px; }
-.box > p { color: var(--muted); margin-top: 8px; font-size: 15px; }
-.box ul { padding-left: 18px; margin-top: 12px; color: var(--muted); font-size: 15px; display: grid; gap: 6px; }
-.box ul b { color: var(--text); font-weight: 400; }
-.agree { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; cursor: pointer; color: var(--text); font-size: 15px; padding: 4px; border-radius: 8px; }
-.agree input { flex: none; width: 22px; height: 22px; padding: 0; border: 1px solid rgba(241,235,223,.4); border-radius: 6px; margin: 0; display: grid; place-items: center; cursor: pointer; }
-.agree input:checked { background: var(--warm); border-color: var(--warm); }
-.agree input:checked::after { content: ''; width: 10px; height: 6px; border: 2px solid #000; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px, -1px); }
-.agree.invalid { outline: 1px solid var(--bad); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 14px; width: 100%; margin-top: 34px; padding: 22px 26px; border: 0; border-radius: 999px; background: var(--bright); color: #000; cursor: pointer; text-decoration: none; font: 500 13px/1 var(--cond); letter-spacing: .28em; text-transform: uppercase; transition: background .35s, gap .35s var(--ease); }
-.btn::after { content: '→'; font: 400 16px/1 var(--sans); letter-spacing: 0; }
-.btn:hover { background: var(--warm); gap: 22px; }
-.btn:disabled { opacity: .6; cursor: wait; }
-.btn.ghost { background: transparent; color: var(--bright); border: 1px solid rgba(241,235,223,.4); margin-top: 16px; padding: 16px 22px; }
-.btn.ghost::after { content: none; }
-.btn.ghost:hover { background: rgba(241,235,223,.08); }
-.btn[hidden] { display: none; }
-.pay-btn { width: auto; }
-.msg { margin-top: 16px; font-size: 15px; } .msg.err { color: var(--bad); } .msg a { color: var(--bright); }
+
+.notes { list-style: none; margin: 16px 0 0; padding: 0; }
+.notes li { position: relative; padding: 9px 0 9px 22px; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text); }
+.notes li::before { content: ''; position: absolute; left: 2px; top: 19px; width: 8px; height: 1px; background: var(--warm); }
+.notes b { color: var(--bright); font-weight: 400; }
+.agree { display: flex; gap: 14px; align-items: flex-start; margin-top: 22px; cursor: pointer; font-size: 15.5px; color: var(--bright); }
+.agree input { appearance: none; -webkit-appearance: none; flex: none; width: 22px; height: 22px; margin: 1px 0 0; border: 1px solid rgba(241,235,223,.55); border-radius: 0; background: transparent; cursor: pointer; display: grid; place-content: center; }
+.agree input:checked { background: var(--bright); border-color: var(--bright); }
+.agree input:checked::after { content: ''; width: 10px; height: 5px; border-left: 2px solid #000; border-bottom: 2px solid #000; transform: rotate(-45deg) translate(1px, -1px); }
+.agree.invalid input { border-color: var(--bad); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 30px; border-radius: 999px; border: 1px solid var(--bright);
+  background: var(--bright); color: #000; font: 500 13px/1 var(--cond); letter-spacing: .28em; text-decoration: none; text-transform: uppercase; cursor: pointer; transition: background .2s, color .2s; }
+.btn:hover { background: transparent; color: var(--bright); }
+.btn.ghost { background: transparent; color: var(--bright); border-color: rgba(241,235,223,.45); } .btn.ghost:hover { border-color: var(--bright); }
+.btn[disabled] { opacity: .5; cursor: wait; }
+.pay-btn { margin-top: 18px; }
+#submit { width: 100%; margin-top: clamp(40px, 5vw, 54px); }
+.after { margin: 14px 0 0; text-align: center; font-size: 13.5px; color: var(--muted); }
+.msg { margin: 14px 0 0; text-align: center; color: var(--bad); font-size: 14.5px; } .msg:empty { display: none; }
+.link { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: 14px; margin-top: 18px; }
+
 .done { padding-top: 10px; }
-.done[hidden] { display: none; }
-.done .tick { width: 66px; height: 66px; border-radius: 50%; border: 1px solid var(--warm); display: grid; place-items: center; color: var(--warm); font-size: 26px; }
+.done .tick { width: 64px; height: 64px; border: 1px solid var(--warm); border-radius: 50%; display: grid; place-content: center; color: var(--warm); font-size: 26px; }
 .done h2 { margin-top: 26px; }
-.done > p { color: var(--muted); margin-top: 14px; }
-.done > p b { color: var(--bright); font-weight: 400; }
-.next-steps { margin-top: 30px; padding: 0; list-style: none; counter-reset: n; border-top: 1px solid var(--line); }
-.next-steps li { counter-increment: n; display: grid; grid-template-columns: 46px 1fr; gap: 10px; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
-.next-steps li::before { content: counter(n, decimal-leading-zero); font: 300 24px/1 var(--title); color: var(--warm); }
-.next-steps b { color: var(--bright); font-weight: 400; }
-.link { background: none; border: 0; padding: 0; margin-top: 22px; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 14px; display: block; }
+.done > p { font-size: 17px; color: var(--text); margin: 14px 0 0; }
+.done b { color: var(--bright); font-weight: 400; }
+.next-steps { list-style: none; counter-reset: n; margin: 28px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.next-steps li { counter-increment: n; display: flex; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+.next-steps li::before { content: '0' counter(n); font: 300 italic 24px/1 var(--title); color: var(--warm); flex: none; width: 34px; }
+.done .btn { margin: 22px 12px 0 0; }
 [hidden] { display: none !important; }
 
-
-@media (max-width: 860px) {
-  .bk { grid-template-columns: minmax(0, 1fr); }
-  .side { position: relative; height: auto; min-height: 88svh; padding-top: 120px; }
-  .side::after { background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.25) 22%, rgba(0,0,0,.78) 46%, rgba(0,0,0,.92) 75%, #000); }
-  .side h1 { font-size: clamp(54px, 16vw, 84px); }
-  .formcol { padding-top: 56px; }
-  .grid { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 999px) {
+  .bk { display: block; }
+  .side { position: relative; height: auto; min-height: 0; background: #000; }
+  .mos { position: relative; height: 58svh; min-height: 380px; grid-template-columns: 1.1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .mos i:nth-child(n+4) { display: none; }
+  .side::after { background: linear-gradient(180deg, rgba(0,0,0,.7) 0, rgba(0,0,0,.1) 30%, rgba(0,0,0,.3) 60%, #000 100%); height: 58svh; min-height: 380px; bottom: auto; }
+  .promise { position: relative; left: auto; right: auto; bottom: auto; margin-top: -120px; padding: 0 var(--gut); }
+  .formcol { padding-top: 46px; }
 }
-@media (prefers-reduced-motion: reduce) { .grain { animation: none; } .js .up { opacity: 1; transform: none; transition: none; } .side .ph { transform: none; } }
+@media (max-width: 560px) {
+  .bk h1 { font-size: 50px; }
+  .steps { grid-template-columns: 1fr; }
+  .steps li { display: grid; grid-template-columns: 34px 1fr; padding: 12px 0; border-bottom: 1px solid rgba(241,235,223,.12); }
+  .steps em { grid-row: span 2; margin: 0; }
+  .steps span { margin-top: 4px; }
+  .grid { grid-template-columns: 1fr; }
+  .field input, .field select, .field textarea { font-size: 16.5px; }
+  .done .btn { width: 100%; margin-right: 0; }
+}
 </style>
 </head>
 <body>
@@ -138,85 +140,92 @@ input[type="file"]::file-selector-button { font: 500 11px/1 var(--cond); letter-
 
 <main class="bk">
   <section class="side" aria-labelledby="bk-h">
-    <div class="ph"></div>
-    <p class="kick up" style="--d:.2s"><span>Bookings</span></p>
-    <h1 class="up" id="bk-h" style="--d:.3s">Tell us your date</h1>
-    <p class="lead up" style="--d:.45s">Send us the details of your day and we reach you on WhatsApp to confirm the date and help you choose your package.</p>
-    <ol class="how up" style="--d:.6s">
-      <li><span>01</span><div><b>Send your request</b><p>It takes a minute.</p></div></li>
-      <li><span>02</span><div><b>We confirm with you</b><p>We message you on WhatsApp within 24 hours.</p></div></li>
-      <li><span>03</span><div><b>We lock the day</b><p>A 50% deposit secures your date.</p></div></li>
-    </ol>
+    <div class="mos" id="mos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="promise">
+      <p class="kick">BOOKINGS</p>
+      <h1 id="bk-h">Reserve<br>your <em>date</em></h1>
+      <p class="lead">Tell us about your day. We reply on WhatsApp within 24 hours to confirm the date and help you choose your coverage.</p>
+      <ol class="steps">
+        <li><em>01</em><b>Send the request</b><span>It takes two minutes.</span></li>
+        <li><em>02</em><b>We confirm</b><span>On WhatsApp, within 24 hours.</span></li>
+        <li><em>03</em><b>The day is yours</b><span>A 50% deposit secures your date.</span></li>
+      </ol>
+    </div>
   </section>
 
   <section class="formcol" aria-labelledby="form-title">
-    <form id="booking" novalidate class="up" style="--d:.5s">
+    <form id="booking" novalidate>
       <h2 id="form-title">Booking request</h2>
-      <p class="sub">Fields with <em style="color:var(--warm);font-style:normal">*</em> are needed.</p>
+      <p class="sub">Fields with <em style="color:var(--warm);font-style:normal">*</em> are needed. Everything else can wait for our call.</p>
       <div class="picked" id="picked" hidden aria-live="polite"></div>
 
-      <div class="grid">
-        <label class="field full"><span>Groom &amp; Bride <em>*</em></span>
-          <input name="full_name" autocomplete="off" required maxlength="100" placeholder="e.g. Ahmed &amp; Sara">
-          <small class="err" data-err="full_name"></small></label>
-
-        <label class="field"><span>Event type <em>*</em></span>
-          <select name="event_type" required>
-            <option value="">Choose</option>
-            <option value="Wedding">Wedding</option>
-            <option value="Engagement">Engagement</option>
-            <option value="Religious Event">Religious Event</option>
-            <option value="Destination Event">Destination Event</option>
-          </select>
-          <small class="err" data-err="event_type"></small>
-          <small class="hint" id="travel-hint" hidden>Events outside Cairo include a <b>transportation fee</b> based on the location. We will confirm it with you.</small></label>
-
-        <label class="field"><span>Event date <em>*</em></span>
-          <input name="event_date" type="date" required>
-          <small class="err" data-err="event_date"></small></label>
-
-        <label class="field full"><span>Venue <em>*</em></span>
-          <input name="venue" maxlength="150" required placeholder="Hall, church or place, and the area">
-          <small class="err" data-err="venue"></small></label>
-
-        <label class="field"><span>Mobile (WhatsApp) <em>*</em></span>
-          <input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX" required maxlength="20">
-          <small class="err" data-err="phone"></small></label>
-
-        <label class="field"><span>Second mobile <i>(optional)</i></span>
-          <input name="phone2" type="tel" inputmode="tel" dir="ltr" placeholder="01X XXXX XXXX" maxlength="20">
-          <small class="err" data-err="phone2"></small></label>
-
-        <label class="field"><span>Email <em>*</em></span>
-          <input name="email" type="email" autocomplete="email" dir="ltr" required maxlength="120" placeholder="name@email.com">
-          <small class="err" data-err="email"></small></label>
-
-        <label class="field"><span>Package you like</span>
-          <select name="package_interest" id="packages"><option value="">Not sure yet</option></select></label>
-
-        <label class="field full"><span>How did you hear about us?</span>
-          <select name="source">
-            <option value="">Choose</option>
-            <option value="Instagram">Instagram</option>
-            <option value="Facebook">Facebook</option>
-            <option value="TikTok">TikTok</option>
-            <option value="Friend">Someone I know</option>
-            <option value="Google">Google</option>
-            <option value="Other">Other</option>
-          </select></label>
-
-        <label class="field full"><span>Anything else <i>(optional)</i></span>
-          <textarea name="message" rows="3" maxlength="1500" placeholder="Hours, special moments, anything you would like us to know"></textarea></label>
-
-        <div class="hp" aria-hidden="true"><input name="gz_hp_x9" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore></div>
+      <div class="part">
+        <h3><span>01</span>The couple</h3>
+        <div class="grid">
+          <label class="field full"><span>Groom &amp; Bride <em>*</em></span>
+            <input name="full_name" autocomplete="off" required maxlength="100" placeholder="e.g. Ahmed &amp; Sara">
+            <small class="err" data-err="full_name"></small></label>
+          <label class="field"><span>Mobile (WhatsApp) <em>*</em></span>
+            <input name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="01X XXXX XXXX" required maxlength="20">
+            <small class="err" data-err="phone"></small></label>
+          <label class="field"><span>Second mobile <i>(optional)</i></span>
+            <input name="phone2" type="tel" inputmode="tel" dir="ltr" placeholder="01X XXXX XXXX" maxlength="20">
+            <small class="err" data-err="phone2"></small></label>
+          <label class="field full"><span>Email <em>*</em></span>
+            <input name="email" type="email" autocomplete="email" dir="ltr" required maxlength="120" placeholder="name@email.com">
+            <small class="err" data-err="email"></small></label>
+        </div>
       </div>
 
-      <div class="box" aria-labelledby="deposit-title">
-        <h3 id="deposit-title">Deposit <i>(optional)</i></h3>
-        <p>Already transferred the deposit? Add the amount and the transfer screenshot so we can confirm your date faster.</p>
-        <a class="btn ghost pay-btn" id="instapay" hidden target="_blank" rel="noopener">Pay the deposit with InstaPay ↗</a>
+      <div class="part">
+        <h3><span>02</span>The day</h3>
         <div class="grid">
-          <label class="field"><span>Deposit amount (EGP)</span>
+          <label class="field"><span>Event type <em>*</em></span>
+            <select name="event_type" required>
+              <option value="">Choose</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Engagement">Engagement</option>
+              <option value="Religious Event">Religious Event</option>
+              <option value="Destination Event">Destination Event</option>
+            </select>
+            <small class="err" data-err="event_type"></small>
+            <small class="hint" id="travel-hint" hidden>Events outside Cairo include a transportation fee based on the location. We confirm it with you.</small></label>
+          <label class="field"><span>Event date <em>*</em></span>
+            <input name="event_date" type="date" required>
+            <small class="err" data-err="event_date"></small></label>
+          <label class="field full"><span>Venue <em>*</em></span>
+            <input name="venue" maxlength="150" required placeholder="Hall, church or place, and the area">
+            <small class="err" data-err="venue"></small></label>
+        </div>
+      </div>
+
+      <div class="part">
+        <h3><span>03</span>Your coverage</h3>
+        <div class="grid">
+          <label class="field"><span>Package you like</span>
+            <select name="package_interest" id="packages"><option value="">Not sure yet</option></select></label>
+          <label class="field"><span>How did you hear about us?</span>
+            <select name="source">
+              <option value="">Choose</option>
+              <option value="Instagram">Instagram</option>
+              <option value="Facebook">Facebook</option>
+              <option value="TikTok">TikTok</option>
+              <option value="Friend">Someone I know</option>
+              <option value="Google">Google</option>
+              <option value="Other">Other</option>
+            </select></label>
+          <label class="field full"><span>Anything else <i>(optional)</i></span>
+            <textarea name="message" rows="3" maxlength="1500" placeholder="Hours, special moments, anything you would like us to know"></textarea></label>
+          <div class="hp" aria-hidden="true"><input name="gz_hp_x9" tabindex="-1" autocomplete="new-password" data-lpignore="true" data-1p-ignore></div>
+        </div>
+      </div>
+
+      <div class="part">
+        <h3><span>04</span>Deposit <i>optional</i></h3>
+        <p>Already transferred the deposit? Add the amount and the screenshot so we confirm your date faster.</p>
+        <a class="btn ghost pay-btn" id="instapay" hidden target="_blank" rel="noopener">Pay with InstaPay ↗</a>
+        <div class="grid">
+          <label class="field"><span>Amount (EGP)</span>
             <input name="deposit_amount" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 6000" dir="ltr">
             <small class="err" data-err="deposit_amount"></small></label>
           <label class="field"><span>Transfer screenshot</span>
@@ -225,11 +234,11 @@ input[type="file"]::file-selector-button { font: 500 11px/1 var(--cond); letter-
         </div>
       </div>
 
-      <div class="box" aria-labelledby="notes-title">
-        <h3 id="notes-title">Good to know</h3>
-        <ul>
-          <li>A <b>50%</b> deposit is required to secure your date.</li>
-          <li>The date is only confirmed once the deposit is received.</li>
+      <div class="part">
+        <h3><span>05</span>Good to know</h3>
+        <ul class="notes">
+          <li>A <b>50% deposit</b> secures your date.</li>
+          <li>The date is confirmed once the deposit is received.</li>
           <li>All photos are delivered in a private <b>online gallery</b>.</li>
           <li>We may share selected photos on our pages and portfolio.</li>
           <li>Events outside Cairo include a <b>transportation fee</b>, based on the location.</li>
@@ -239,6 +248,7 @@ input[type="file"]::file-selector-button { font: 500 11px/1 var(--cond); letter-
       </div>
 
       <button class="btn" type="submit" id="submit"><span>Send booking request</span></button>
+      <p class="after">We reply on WhatsApp within 24 hours.</p>
       <p class="msg" id="msg" role="alert"></p>
     </form>
 
@@ -253,7 +263,7 @@ input[type="file"]::file-selector-button { font: 500 11px/1 var(--cond); letter-
       </ol>
       <a class="btn ghost pay-btn" id="instapay-done" hidden target="_blank" rel="noopener">Pay the deposit with InstaPay ↗</a>
       <a class="btn ghost" id="wa" hidden target="_blank" rel="noopener"><span>Message us on WhatsApp</span></a>
-      <button class="link" type="button" id="again">Send another request</button>
+      <br><button class="link" type="button" id="again">Send another request</button>
     </div>
   </section>
 </main>
@@ -265,5 +275,18 @@ input[type="file"]::file-selector-button { font: 500 11px/1 var(--cond); letter-
 
 <script src="glaz.js" defer></script>
 <script type="module" src="book.js"></script>
+<script type="module">
+// The photos on the left come from the Home wall (what is published from the dashboard)
+import { shape, published } from './site-data.js';
+const pics = shape(await published()).wall.filter((p) => p.src);
+const order = [0, 5, 9, 14, 20].map((k) => pics[k % Math.max(1, pics.length)]).filter(Boolean);
+document.querySelectorAll('#mos i').forEach((slot, i) => {
+  const p = order[i]; if (!p) return;
+  const img = new Image(); img.alt = ''; img.decoding = 'async';
+  img.onload = () => img.classList.add('ok');
+  img.src = i === 0 && innerWidth > 999 ? p.src : (p.thumb || p.src);
+  slot.appendChild(img);
+});
+</script>
 </body>
 </html>
