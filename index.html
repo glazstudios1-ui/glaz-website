@@ -25,6 +25,10 @@ body { position: fixed; inset: 0; }
 .t { position: absolute; left: 0; top: 0; background: #0E0E0D; overflow: hidden; will-change: transform; contain: strict; }
 .t img, .t video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
 .t.ok img, .t.ok video { opacity: 1; }
+.t.f { background: #000; }
+.t.f::before { content: ''; position: absolute; left: 50%; top: 50%; z-index: 2; width: 58px; height: 58px; margin: -29px 0 0 -29px; border: 1px solid rgba(241,235,223,.75); border-radius: 50%; background: rgba(0,0,0,.2); opacity: 0; transition: opacity .3s; }
+.t.f::after { content: ''; position: absolute; left: 50%; top: 50%; z-index: 3; margin: -9px 0 0 -5px; border-left: 15px solid #F1EBDF; border-top: 9px solid transparent; border-bottom: 9px solid transparent; opacity: 0; transition: opacity .3s; }
+.t.f:hover::before, .t.f:hover::after { opacity: 1; }
 .t.v::after { content: ''; position: absolute; right: 8px; bottom: 8px; width: 0; height: 0; border-left: 8px solid rgba(255,255,255,.85); border-top: 5px solid transparent; border-bottom: 5px solid transparent; filter: drop-shadow(0 0 3px rgba(0,0,0,.6)); }
 
 /* shade at the top and bottom so the words stay readable */
@@ -74,38 +78,74 @@ const mod = (a, n) => ((a % n) + n) % n;
 let items = [], tiles = [], Wt = 1, colW = 200, gap = 8, vw = 0, vh = 0;
 const S = { x: 0, y: 0, vx: 0, vy: 0, last: 0, touched: 0, dirty: true };
 
-// ---------- lay the photos out in columns, as tall as needed to never show an end ----------
+// ---------- lay the photos out in columns, with the two big films fixed in the middle ----------
+// Every column is made exactly as tall as the others, so the wall can wrap around in every direction.
+let feats = [];
 function layout() {
   vw = innerWidth; vh = innerHeight;
   const phone = vw < 700;
   gap = phone ? 5 : 9;
-  colW = phone ? Math.round((vw - gap * 2) / 2.55) : Math.round(Math.min(310, Math.max(220, vw / 6.2)));
-  const cols = Math.ceil(vw / (colW + gap)) + 2;
+  colW = phone ? Math.round((vw - gap * 2) / 2.55) : Math.round(Math.min(300, Math.max(210, vw / 6.4)));
+  const span = phone ? 2 : 3;
+  const cols = Math.max(span + 3, Math.ceil(vw / (colW + gap)) + 2);
   Wt = cols * (colW + gap);
-  const heights = new Array(cols).fill(0), stacks = Array.from({ length: cols }, () => []);
-  const need = vh * 1.35 + colW * 2.2;
-  // every photo once, then again (shifted) until every column is tall enough
-  let k = 0;
-  const n = items.length;
-  while (n && (k < n || heights.some((h) => h < need)) && k < n * 8) {
-    const it = items[(k + Math.floor(k / n) * 7) % n];
-    const c = heights.indexOf(Math.min(...heights));
-    const h = Math.round(colW * (it.r || 1.4));
-    stacks[c].push({ it, x: c * (colW + gap), y: heights[c], h });
-    heights[c] += h + gap;
-    k++;
-  }
+  const c0 = Math.floor((cols - span) / 2);
+  const fw = span * colW + (span - 1) * gap;
+  const heights = new Array(cols).fill(0), out = [];
+  const photos = items.length ? items : [];
+  let q = 0; const lastOf = new Array(cols).fill(null);
+  const next = (want) => {           // the next photo, or (when a height is wanted) the one closest to it
+    if (!photos.length) return null;
+    if (want == null) { const it = photos[q % photos.length]; q++; return it; }
+    let best = -1, bd = 1e9;
+    for (let k = 0; k < Math.min(12, photos.length); k++) { const it = photos[(q + k) % photos.length]; const d = Math.abs(colW * (it.r || 1.4) - want); if (d < bd) { bd = d; best = k; } }
+    const i = (q + best) % photos.length; const it = photos[i];
+    if (best > 0) { const tmp = photos[q % photos.length]; photos[q % photos.length] = it; photos[i] = tmp; }
+    q++; return it;
+  };
+  const put = (c, it, h) => { const t = { it, x: c * (colW + gap), y: heights[c], w: colW, h }; out.push(t); lastOf[c] = t; heights[c] += h + gap; };
+  // fill a column with photos until it ends exactly at y = T (the last photo is cut a little to fit)
+  const fillTo = (c, T) => {
+    if (!photos.length) { heights[c] = T; return; }
+    while (T - heights[c] > colW * 1.9) { const it = next(); put(c, it, Math.round(colW * (it.r || 1.4))); }
+    const R = T - heights[c] - gap;
+    if (R >= colW * .5) put(c, next(R), R);
+    else { if (R > 0 && lastOf[c]) lastOf[c].h += R + gap; heights[c] = Math.max(heights[c], T); }
+  };
+  feats = [];
+  const films = (C.featured || []).slice(0, 2);
+  let y = Math.round(vh * (phone ? .55 : .6));
+  films.forEach((f, i) => {
+    const fh = Math.round(fw * (f.r || .5625));
+    if (i > 0) y += Math.round(vh * (phone ? .7 : .75));
+    for (let c = 0; c < cols; c++) if (c >= c0 && c < c0 + span) fillTo(c, y);
+    feats.push({ it: f, x: c0 * (colW + gap), y, w: fw, h: fh, feat: true });
+    for (let c = c0; c < c0 + span; c++) { heights[c] = y + fh + gap; lastOf[c] = null; }
+    y += fh + gap;
+  });
+  // the rest of every column, then all columns the same height
+  const need = Math.max(vh * 1.35 + colW * 2.2, y + vh * (phone ? .8 : .85));
+  for (let c = 0; c < cols; c++) while (heights[c] < need - colW * 1.9) { const it = next(); if (!it) break; put(c, it, Math.round(colW * (it.r || 1.4))); }
+  const H = Math.max(need, ...heights);
+  for (let c = 0; c < cols; c++) fillTo(c, H);
+
   wall.textContent = '';
   tiles = [];
-  stacks.forEach((st, c) => st.forEach((t) => {
+  [...out, ...feats].forEach((t) => {
+    if (!t.it) return;
     const el = document.createElement('div');
-    el.className = 't' + (t.it.video ? ' v' : '');
-    el.style.width = colW + 'px'; el.style.height = t.h + 'px';
-    t.el = el; t.colH = heights[c]; t.loaded = false; t.vis = false; t.near = true; t.tx = null; t.ty = null;
+    el.className = 't' + (t.feat ? ' f' : '');
+    el.style.width = t.w + 'px'; el.style.height = t.h + 'px';
+    t.el = el; t.colH = H; t.loaded = false; t.vis = false; t.near = true; t.tx = null; t.ty = null;
     wall.appendChild(el); tiles.push(t);
-  }));
-  // start in the middle of the wall, not at its first corner
-  if (!S.started) { S.x = -Math.round(colW * .6); S.y = -Math.round(vh * .15); S.started = true; }
+  });
+  // start with the first big film in the middle of the screen
+  if (!S.started) {
+    const f = feats[0];
+    if (f) { S.x = Math.round(vw / 2 - (f.x + f.w / 2)); S.y = Math.round(vh / 2 - (f.y + f.h / 2) + (phone ? 10 : 0)); }
+    else { S.x = -Math.round(colW * .6); S.y = -Math.round(vh * .15); }
+    S.started = true;
+  }
   S.dirty = true;
 }
 
@@ -119,7 +159,7 @@ function load(t) {
     v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
     v.style.position = 'absolute'; v.style.inset = '0';
     v.addEventListener('loadeddata', () => el.classList.add('ok'), { once: true });
-    v.src = it.video; el.appendChild(v); t.v = v;
+    v.src = (innerWidth < 700 && it.small) ? it.small : it.video; el.appendChild(v); t.v = v;
   } else {
     const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
     img.onload = () => el.classList.add('ok');
@@ -131,10 +171,10 @@ function load(t) {
 function draw() {
   const m = 220;
   for (const t of tiles) {
-    const tx = mod(t.x + S.x + colW + gap, Wt) - (colW + gap);
+    const tx = mod(t.x + S.x + t.w + gap, Wt) - (t.w + gap);
     const ty = mod(t.y + S.y + t.h + gap, t.colH) - (t.h + gap);
-    const near = tx < vw + m && tx + colW > -m && ty < vh + m && ty + t.h > -m;
-    const vis = tx < vw && tx + colW > 0 && ty < vh && ty + t.h > 0;
+    const near = tx < vw + m && tx + t.w > -m && ty < vh + m && ty + t.h > -m;
+    const vis = tx < vw && tx + t.w > 0 && ty < vh && ty + t.h > 0;
     if (near && !t.loaded) load(t);
     if (tx !== t.tx || ty !== t.ty) { t.el.style.transform = `translate3d(${tx}px,${ty}px,0)`; t.tx = tx; t.ty = ty; }
     if (near !== t.near) { t.near = near; t.el.style.visibility = near ? '' : 'hidden'; }
@@ -183,7 +223,7 @@ const end = (e) => {
   if (e.type === 'pointerup' && d.moved < 8 && now - d.t < 450) {
     const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList?.contains('t'));
     const t = hit && tiles.find((x) => x.el === hit);
-    if (t) { const i = items.indexOf(t.it); openView(items, i < 0 ? 0 : i); }
+    if (t) { if (t.feat) openView([t.it], 0); else { const i = C.wall.indexOf(t.it); openView(C.wall, i < 0 ? 0 : i); } }
   }
 };
 wall.addEventListener('pointerup', end);
@@ -206,9 +246,11 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) tiles
 setTimeout(goneHint, 7000);
 
 // ---------- content: starting photos, or what is published from the dashboard ----------
+let C = {};
 async function use(content) {
-  items = shape(content).wall;
-  await measure(items);
+  C = shape(content);
+  items = C.wall.slice();
+  await measure([...items, ...C.featured]);
   layout();
 }
 await use(await published());
