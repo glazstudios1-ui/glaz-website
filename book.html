@@ -23,9 +23,8 @@
 
 /* left: the photos and the promise */
 .side { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #0E0E0D; }
-.mos { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1.15fr 1fr .9fr; gap: 0; }
+.mos { position: absolute; inset: 0; display: grid; }
 .mos i { position: relative; overflow: hidden; background: #0E0E0D; }
-.mos i:nth-child(1) { grid-row: span 2; }
 .mos img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; }
 .mos img.ok { opacity: 1; }
 .side::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.65) 0, rgba(0,0,0,.15) 22%, rgba(0,0,0,.2) 45%, rgba(0,0,0,.88) 78%, #000); pointer-events: none; }
@@ -114,9 +113,8 @@
 @media (max-width: 999px) {
   .bk { display: block; }
   .side { position: relative; height: auto; min-height: 0; background: #000; }
-  .mos { position: relative; height: 58svh; min-height: 380px; grid-template-columns: 1.1fr 1fr; grid-template-rows: 1fr 1fr; }
-  .mos i:nth-child(n+4) { display: none; }
-  .side::after { background: linear-gradient(180deg, rgba(0,0,0,.7) 0, rgba(0,0,0,.1) 30%, rgba(0,0,0,.3) 60%, #000 100%); height: 58svh; min-height: 380px; bottom: auto; }
+  .mos { position: relative; height: 62svh; min-height: 400px; }
+  .side::after { background: linear-gradient(180deg, rgba(0,0,0,.7) 0, rgba(0,0,0,.1) 30%, rgba(0,0,0,.3) 60%, #000 100%); height: 62svh; min-height: 400px; bottom: auto; }
   .promise { position: relative; left: auto; right: auto; bottom: auto; margin-top: -120px; padding: 0 var(--gut); }
   .formcol { padding-top: 46px; }
 }
@@ -140,7 +138,7 @@
 
 <main class="bk">
   <section class="side" aria-labelledby="bk-h">
-    <div class="mos" id="mos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="mos" id="mos" aria-hidden="true"><i></i></div>
     <div class="promise">
       <p class="kick">BOOKINGS</p>
       <h1 id="bk-h">Reserve<br>your <em>date</em></h1>
@@ -276,17 +274,25 @@
 <script src="glaz.js" defer></script>
 <script type="module" src="book.js"></script>
 <script type="module">
-// The photos on the left come from the Home wall (what is published from the dashboard)
+// The photo on the left: chosen in the dashboard (Website → Booking), or the first photo of the Home wall
 import { shape, published } from './site-data.js';
-const pics = shape(await published()).wall.filter((p) => p.src);
-const order = [0, 5, 9, 14, 20].map((k) => pics[k % Math.max(1, pics.length)]).filter(Boolean);
-document.querySelectorAll('#mos i').forEach((slot, i) => {
-  const p = order[i]; if (!p) return;
+function fill(content) {
+  const C = shape(content), wall = C.wall.filter((p) => p.src);
+  const p = C.booking.photos[0] || wall[0];
+  const slot = document.querySelector('#mos i'); slot.textContent = ''; if (!p) return;
   const img = new Image(); img.alt = ''; img.decoding = 'async';
   img.onload = () => img.classList.add('ok');
-  img.src = i === 0 && innerWidth > 999 ? p.src : (p.thumb || p.src);
+  img.src = p.src;
   slot.appendChild(img);
-});
+}
+const first = await published();
+fill(first);
+// Inside the dashboard: show a new photo before it is published
+if (new URLSearchParams(location.search).get('preview') === '1') {
+  const ALLOWED = /^https:\/\/(glaz-dashboard\.vercel\.app|dashboard\.glazstudios\.com)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+  addEventListener('message', (e) => { if (ALLOWED.test(e.origin) && e.data && e.data.type === 'glaz-content') fill(e.data.content); });
+  parent.postMessage({ type: 'glaz-ready', content: { ...(first || {}), ...shape(first) } }, '*');
+}
 </script>
 </body>
 </html>

@@ -29,11 +29,13 @@ export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
 
 export const MAX_WALL = 60;
 export function shape(c) {
-  const out = { wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
+  const out = { booking: { photos: [] }, wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
   if (!isObj(c)) return out;
   if (Array.isArray(c.wall) && c.wall.some((x) => x && (x.src || typeof x === 'string'))) out.wall = clean(c.wall).filter((x) => x.src);
   out.wall = out.wall.slice(0, MAX_WALL);
   if (Array.isArray(c.featured)) { const f = clean(c.featured).filter((x) => x.video); if (f.length) out.featured = f.slice(0, 2); }
+  // Booking page: five photos by place (an empty place takes one from the wall)
+  if (isObj(c.booking) && Array.isArray(c.booking.photos)) out.booking.photos = c.booking.photos.slice(0, 5).map((x) => (x ? clean([x]).filter((p) => p.src)[0] || null : null));
   if (isObj(c.ourwork)) {
     if (Array.isArray(c.ourwork.films)) out.ourwork.films = clean(c.ourwork.films);
     if (Array.isArray(c.ourwork.photos) && c.ourwork.photos.length) out.ourwork.photos = clean(c.ourwork.photos);
