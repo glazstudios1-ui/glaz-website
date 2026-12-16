@@ -27,7 +27,7 @@ export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
   return null;
 }).filter(Boolean);
 
-export const MAX_WALL = 60, MAX_FACE = 30;
+export const MAX_WALL = 1000, MAX_FACE = 1000;   // no real limit: only the photos on screen are loaded
 export function shape(c) {
   const out = { booking: { photos: [] }, face: [], wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
   if (!isObj(c)) { out.face = out.wall.slice(0, 14); out.wall = out.wall.slice(14); return out; }
