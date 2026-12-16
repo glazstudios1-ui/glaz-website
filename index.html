@@ -25,6 +25,7 @@ body { position: fixed; inset: 0; }
 .t { position: absolute; left: 0; top: 0; background: #0E0E0D; overflow: hidden; will-change: transform; contain: strict; }
 .t img, .t video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
 .t.ok img, .t.ok video { opacity: 1; }
+.t.bw img { filter: grayscale(1) contrast(1.04); }
 .t.f { background: #000; }
 .t.f::before { content: ''; position: absolute; left: 50%; top: 50%; z-index: 2; width: 58px; height: 58px; margin: -29px 0 0 -29px; border: 1px solid rgba(241,235,223,.75); border-radius: 50%; background: rgba(0,0,0,.2); opacity: 0; transition: opacity .3s; }
 .t.f::after { content: ''; position: absolute; left: 50%; top: 50%; z-index: 3; margin: -9px 0 0 -5px; border-left: 15px solid #F1EBDF; border-top: 9px solid transparent; border-bottom: 9px solid transparent; opacity: 0; transition: opacity .3s; }
@@ -92,29 +93,46 @@ function layout() {
   const c0 = Math.floor((cols - span) / 2);
   const fw = span * colW + (span - 1) * gap;
   const heights = new Array(cols).fill(0), out = [];
-  const photos = items.length ? items : [];
-  let q = 0; const lastOf = new Array(cols).fill(null);
-  const next = (want) => {           // the next photo, or (when a height is wanted) the one closest to it
-    if (!photos.length) return null;
-    if (want == null) { const it = photos[q % photos.length]; q++; return it; }
-    let best = -1, bd = 1e9;
-    for (let k = 0; k < Math.min(12, photos.length); k++) { const it = photos[(q + k) % photos.length]; const d = Math.abs(colW * (it.r || 1.4) - want); if (d < bd) { bd = d; best = k; } }
-    const i = (q + best) % photos.length; const it = photos[i];
-    if (best > 0) { const tmp = photos[q % photos.length]; photos[q % photos.length] = it; photos[i] = tmp; }
-    q++; return it;
+  const films = (C.featured || []).slice(0, 2);
+  const y0 = Math.round(vh * (phone ? .55 : .6));
+  // the first screen: what a visitor sees when the page opens (around the first big film)
+  const f0h = films[0] ? Math.round(fw * (films[0].r || .5625)) : 0;
+  const vx0 = films[0] ? c0 * (colW + gap) + fw / 2 - vw / 2 : Math.round(colW * .6);
+  const vy0 = films[0] ? y0 + f0h / 2 - vh / 2 - (phone ? 10 : 0) : Math.round(vh * .15);
+  const m = colW * .35;
+  const onFirst = (c, top) => {
+    if (top > vy0 + vh + m || top + colW * 1.6 < vy0) return false;
+    return [-Wt, 0, Wt].some((d) => { const x = c * (colW + gap) + d; return x < vx0 + vw + m && x + colW > vx0 - m; });
   };
-  const put = (c, it, h) => { const t = { it, x: c * (colW + gap), y: heights[c], w: colW, h }; out.push(t); lastOf[c] = t; heights[c] += h + gap; };
+  // two piles: black & white for the first screen, colour for everywhere else
+  const face = faceItems.slice(), color = items.length ? items.slice() : faceItems.slice();
+  let qf = 0, qc = 0; const lastOf = new Array(cols).fill(null);
+  const pick = (pile, q, want) => {
+    if (want == null) return pile[q % pile.length];
+    let best = 0, bd = 1e9;
+    for (let k = 0; k < Math.min(12, pile.length); k++) { const it = pile[(q + k) % pile.length]; const d = Math.abs(colW * (it.r || 1.4) - want); if (d < bd) { bd = d; best = k; } }
+    const i = (q + best) % pile.length, it = pile[i];
+    if (best > 0) { const tmp = pile[q % pile.length]; pile[q % pile.length] = it; pile[i] = tmp; }
+    return it;
+  };
+  const next = (c, want) => {        // the next photo for this place: black & white on the first screen, colour elsewhere
+    if (onFirst(c, heights[c]) && face.length) { const it = pick(face, qf, want); qf++; return { it, bw: true }; }   // repeats only if there are too few
+    if (!color.length) return null;
+    const it = pick(color, qc, want); qc++; return { it, bw: false };
+  };
+  const put = (c, p, h) => { const t = { it: p.it, bw: p.bw, x: c * (colW + gap), y: heights[c], w: colW, h }; out.push(t); lastOf[c] = t; heights[c] += h + gap; };
+  const any = () => face.length + color.length > 0;
   // fill a column with photos until it ends exactly at y = T (the last photo is cut a little to fit)
   const fillTo = (c, T) => {
-    if (!photos.length) { heights[c] = T; return; }
-    while (T - heights[c] > colW * 1.9) { const it = next(); put(c, it, Math.round(colW * (it.r || 1.4))); }
+    if (!any()) { heights[c] = T; return; }
+    while (T - heights[c] > colW * 1.9) { const p = next(c); if (!p) break; put(c, p, Math.round(colW * (p.it.r || 1.4))); }
     const R = T - heights[c] - gap;
-    if (R >= colW * .5) put(c, next(R), R);
+    const p = R >= colW * .5 ? next(c, R) : null;
+    if (p) put(c, p, R);
     else { if (R > 0 && lastOf[c]) lastOf[c].h += R + gap; heights[c] = Math.max(heights[c], T); }
   };
   feats = [];
-  const films = (C.featured || []).slice(0, 2);
-  let y = Math.round(vh * (phone ? .55 : .6));
+  let y = y0;
   films.forEach((f, i) => {
     const fh = Math.round(fw * (f.r || .5625));
     if (i > 0) y += Math.round(vh * (phone ? .7 : .75));
@@ -125,7 +143,7 @@ function layout() {
   });
   // the rest of every column, then all columns the same height
   const need = Math.max(vh * 1.35 + colW * 2.2, y + vh * (phone ? .8 : .85));
-  for (let c = 0; c < cols; c++) while (heights[c] < need - colW * 1.9) { const it = next(); if (!it) break; put(c, it, Math.round(colW * (it.r || 1.4))); }
+  for (let c = 0; c < cols; c++) while (heights[c] < need - colW * 1.9) { const p = next(c); if (!p) break; put(c, p, Math.round(colW * (p.it.r || 1.4))); }
   const H = Math.max(need, ...heights);
   for (let c = 0; c < cols; c++) fillTo(c, H);
 
@@ -134,7 +152,7 @@ function layout() {
   [...out, ...feats].forEach((t) => {
     if (!t.it) return;
     const el = document.createElement('div');
-    el.className = 't' + (t.feat ? ' f' : '');
+    el.className = 't' + (t.feat ? ' f' : '') + (t.bw ? ' bw' : '');
     el.style.width = t.w + 'px'; el.style.height = t.h + 'px';
     t.el = el; t.colH = H; t.loaded = false; t.vis = false; t.near = true; t.tx = null; t.ty = null;
     wall.appendChild(el); tiles.push(t);
@@ -223,7 +241,7 @@ const end = (e) => {
   if (e.type === 'pointerup' && d.moved < 8 && now - d.t < 450) {
     const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList?.contains('t'));
     const t = hit && tiles.find((x) => x.el === hit);
-    if (t) { if (t.feat) openView([t.it], 0); else { const i = C.wall.indexOf(t.it); openView(C.wall, i < 0 ? 0 : i); } }
+    if (t) { if (t.feat) openView([t.it], 0); else { const i = t.bw ? C.face.indexOf(t.it) : C.face.length + C.wall.indexOf(t.it); openView(viewList, Math.max(0, i)); } }
   }
 };
 wall.addEventListener('pointerup', end);
@@ -246,11 +264,12 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) tiles
 setTimeout(goneHint, 7000);
 
 // ---------- content: starting photos, or what is published from the dashboard ----------
-let C = {};
+let C = {}, faceItems = [], viewList = [];
 async function use(content) {
   C = shape(content);
-  items = C.wall.slice();
-  await measure([...items, ...C.featured]);
+  items = C.wall.slice(); faceItems = C.face.slice();
+  viewList = [...C.face.map((p) => ({ ...p, bw: true })), ...C.wall];
+  await measure([...items, ...faceItems, ...C.featured]);
   layout();
 }
 await use(await published());

@@ -27,12 +27,15 @@ export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
   return null;
 }).filter(Boolean);
 
-export const MAX_WALL = 60;
+export const MAX_WALL = 60, MAX_FACE = 30;
 export function shape(c) {
-  const out = { booking: { photos: [] }, wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
-  if (!isObj(c)) return out;
+  const out = { booking: { photos: [] }, face: [], wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
+  if (!isObj(c)) { out.face = out.wall.slice(0, 14); out.wall = out.wall.slice(14); return out; }
   // what the dashboard published is used as it is: no starting photos get mixed in
   if (Array.isArray(c.wall)) out.wall = clean(c.wall).filter((x) => x.src);
+  // the first screen (black & white): when never set, the first 14 photos of the wall become it
+  if (Array.isArray(c.face)) out.face = clean(c.face).filter((x) => x.src).slice(0, MAX_FACE);
+  else { out.face = out.wall.slice(0, 14); out.wall = out.wall.slice(14); }
   out.wall = out.wall.slice(0, MAX_WALL);
   if (Array.isArray(c.featured)) { const f = clean(c.featured).filter((x) => x.video); if (f.length) out.featured = f.slice(0, 2); }
   // Booking page: five photos by place (an empty place takes one from the wall)

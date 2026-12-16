@@ -50,7 +50,7 @@ function show(i) {
     const v = inn.firstChild; if (it.poster) v.poster = it.poster; v.src = it.full || it.video; v.play().catch(() => {});
   } else {
     inn.innerHTML = '<img alt="A wedding by Glaz Studios">';
-    inn.firstChild.src = it.src;
+    inn.firstChild.src = it.src; if (it.bw) inn.firstChild.style.filter = 'grayscale(1) contrast(1.04)';
   }
   box.querySelector('.vw-c').textContent = list.length > 1 ? `${String(at + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}` : '';
 }
