@@ -105,8 +105,8 @@ function layout() {
     return [-Wt, 0, Wt].some((d) => { const x = c * (colW + gap) + d; return x < vx0 + vw + m && x + colW > vx0 - m; });
   };
   // two piles: black & white for the first screen, colour for everywhere else
-  const face = faceItems.slice(), color = items.length ? items.slice() : faceItems.slice();
-  let qf = 0, qc = 0; const lastOf = new Array(cols).fill(null);
+  const face = faceItems.slice(), color = items.length ? items.slice() : [];
+  let qf = 0, qc = 0; const seenFirst = new Set(); const lastOf = new Array(cols).fill(null);
   const pick = (pile, q, want) => {
     if (want == null) return pile[q % pile.length];
     let best = 0, bd = 1e9;
@@ -116,9 +116,14 @@ function layout() {
     return it;
   };
   const next = (c, want) => {        // the next photo for this place: black & white on the first screen, colour elsewhere
-    if (onFirst(c, heights[c]) && face.length) { const it = pick(face, qf, want); qf++; return { it, bw: true }; }   // repeats only if there are too few
+    const first = onFirst(c, heights[c]);
+    // each black & white photo once; when they run out, colour photos fill the rest of the first screen in black & white
+    if (first && qf < face.length) { const it = pick(face, qf, want); qf++; return { it, bw: true }; }
     if (!color.length) return null;
-    const it = pick(color, qc, want); qc++; return { it, bw: false };
+    if (first) {                   // never the same photo twice on the first screen
+      for (let k = 0; k < color.length; k++) { const i = (qc + k) % color.length; if (!seenFirst.has(color[i])) { const it = color[i]; color[i] = color[qc % color.length]; color[qc % color.length] = it; qc++; seenFirst.add(it); return { it, bw: true }; } }
+    }
+    const it = pick(color, qc, want); qc++; return { it, bw: first };
   };
   const put = (c, p, h) => { const t = { it: p.it, bw: p.bw, x: c * (colW + gap), y: heights[c], w: colW, h }; out.push(t); lastOf[c] = t; heights[c] += h + gap; };
   const any = () => face.length + color.length > 0;
