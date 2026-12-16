@@ -267,7 +267,9 @@ setTimeout(goneHint, 7000);
 let C = {}, faceItems = [], viewList = [];
 async function use(content) {
   C = shape(content);
-  items = C.wall.slice(); faceItems = C.face.slice();
+  // a new random order on every visit, so photos from the same wedding never sit together
+  const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  items = mix(C.wall); faceItems = mix(C.face);
   viewList = [...C.face.map((p) => ({ ...p, bw: true })), ...C.wall];
   await measure([...items, ...faceItems, ...C.featured]);
   layout();
