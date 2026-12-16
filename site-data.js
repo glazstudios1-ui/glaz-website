@@ -31,7 +31,8 @@ export const MAX_WALL = 60;
 export function shape(c) {
   const out = { booking: { photos: [] }, wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
   if (!isObj(c)) return out;
-  if (Array.isArray(c.wall) && c.wall.some((x) => x && (x.src || typeof x === 'string'))) out.wall = clean(c.wall).filter((x) => x.src);
+  // what the dashboard published is used as it is: no starting photos get mixed in
+  if (Array.isArray(c.wall)) out.wall = clean(c.wall).filter((x) => x.src);
   out.wall = out.wall.slice(0, MAX_WALL);
   if (Array.isArray(c.featured)) { const f = clean(c.featured).filter((x) => x.video); if (f.length) out.featured = f.slice(0, 2); }
   // Booking page: five photos by place (an empty place takes one from the wall)
