@@ -29,7 +29,7 @@ export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
 
 export const MAX_WALL = 1000, MAX_FACE = 1000;   // no real limit: only the photos on screen are loaded
 export function shape(c) {
-  const out = { booking: { photos: [] }, face: [], wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
+  const out = { about: { top: [], who: null, plan: null, svc: [] }, booking: { photos: [] }, face: [], wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
   if (!isObj(c)) { out.face = out.wall.slice(0, 14); out.wall = out.wall.slice(14); return out; }
   // what the dashboard published is used as it is: no starting photos get mixed in
   if (Array.isArray(c.wall)) out.wall = clean(c.wall).filter((x) => x.src);
@@ -38,6 +38,12 @@ export function shape(c) {
   else { out.face = out.wall.slice(0, 14); out.wall = out.wall.slice(14); }
   out.wall = out.wall.slice(0, MAX_WALL);
   if (Array.isArray(c.featured)) { const f = clean(c.featured).filter((x) => x.video); if (f.length) out.featured = f.slice(0, 2); }
+  // About page: photos by place (an empty place keeps the starting photo)
+  if (isObj(c.about)) {
+    const one = (x) => (x ? clean([x]).filter((p) => p.src)[0] || null : null);
+    const many = (L, n) => (Array.isArray(L) ? L.slice(0, n).map(one) : []);
+    out.about = { top: many(c.about.top, 6), who: one(c.about.who), plan: one(c.about.plan), svc: many(c.about.svc, 5) };
+  }
   // Booking page: five photos by place (an empty place takes one from the wall)
   if (isObj(c.booking) && Array.isArray(c.booking.photos)) out.booking.photos = c.booking.photos.slice(0, 5).map((x) => (x ? clean([x]).filter((p) => p.src)[0] || null : null));
   if (isObj(c.ourwork)) {

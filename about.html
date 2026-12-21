@@ -4,127 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>About us — Glaz Studios</title>
-<meta name="description" content="Glaz Studios is a wedding photography and film studio in Cairo. Glaz means eye: one team that keeps your whole day the way it really happened.">
+<meta name="description" content="Glaz Studios photographs and films weddings in Cairo as one team, from getting ready to the last song, planned with you hour by hour.">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="favicon.ico" sizes="48x48">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Barlow+Condensed:wght@400;500&family=Barlow:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Barlow+Condensed:wght@400;500&family=Barlow:wght@300;400&display=swap">
 <link rel="stylesheet" href="glaz.css">
-<script>
-(function () { var d = document.documentElement; d.classList.add('js'); })();
-</script>
 <style>
-.ab-hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; gap: 24px; padding: 0 var(--gut) clamp(46px, 8vh, 90px); overflow: hidden; }
-.ab-hero .ph { position: absolute; inset: 0; background: url("media/site/hero-2.jpg") 50% 40% / cover; transform: scale(1.12); transition: transform 3s var(--ease); }
-.ready .ab-hero .ph { transform: none; }
-.ab-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,.05) 30%, rgba(0,0,0,.35) 60%, #000); }
-.ab-hero > *:not(.ph) { position: relative; z-index: 1; }
-.ab-hero .kick { color: rgba(241,235,223,.8); }
-.ab-hero h1 { font: 300 clamp(64px, 11vw, 190px)/.9 var(--title); letter-spacing: -.03em; color: var(--bright); }
-.ab-hero h1 em { font-style: italic; color: var(--warm); }
-.js .ab-hero .up { opacity: 0; transform: translateY(26px); transition: opacity 1.1s ease, transform 1.3s var(--ease); transition-delay: var(--d, .2s); }
-.ready .ab-hero .up { opacity: 1; transform: none; }
-.wrap { padding: 0 var(--gut); max-width: 1500px; margin: 0 auto; }
-.sec { padding: clamp(90px, 13vw, 190px) 0; }
-.intro { display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px clamp(40px, 7vw, 120px); align-items: end; }
-.intro .big { font: 300 clamp(40px, 5.2vw, 84px)/1.05 var(--title); letter-spacing: -.012em; color: var(--bright); }
-.intro .big em { font-style: italic; color: var(--warm); }
-.intro p.txt { color: var(--muted); font-size: 18px; max-width: 44ch; }
-.team { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--line); }
-.person { padding: clamp(36px, 5vw, 70px) clamp(0px, 3vw, 50px) clamp(36px, 5vw, 70px) 0; border-bottom: 1px solid var(--line); }
-.person + .person { padding-left: clamp(24px, 4vw, 60px); border-left: 1px solid var(--line); }
-.person .role { font: 500 12px/1 var(--cond); letter-spacing: .3em; color: var(--warm); }
-.person h3 { font: 300 clamp(48px, 6vw, 96px)/1 var(--title); color: var(--bright); margin: 18px 0 18px; letter-spacing: -.02em; }
-.person p { color: var(--muted); max-width: 38ch; }
-.strip { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: clamp(8px, 1.4vw, 18px); }
-.strip img { width: 100%; height: clamp(260px, 42vw, 640px); object-fit: cover; object-position: 50% 30%; }
-.strip img:nth-child(2) { margin-top: clamp(40px, 8vw, 120px); }
-.believe { list-style: none; padding: 0; margin-top: clamp(40px, 6vw, 80px); display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 60px); counter-reset: b; }
-.believe li { counter-increment: b; border-top: 1px solid var(--line); padding-top: 26px; }
-.believe li::before { content: counter(b, decimal-leading-zero); display: block; font: 300 44px/1 var(--title); color: var(--warm); margin-bottom: 22px; }
-.believe h3 { font: 400 clamp(26px, 2.4vw, 34px)/1.15 var(--title); color: var(--bright); margin-bottom: 12px; }
-.believe p { color: var(--muted); }
-.h2 { font: 300 clamp(42px, 6vw, 96px)/.98 var(--title); letter-spacing: -.015em; color: var(--bright); margin-top: 22px; }
-.cover { list-style: none; padding: 0; margin-top: clamp(36px, 5vw, 70px); border-top: 1px solid var(--line); }
-.cover li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: clamp(18px, 2.4vw, 30px) 0; border-bottom: 1px solid var(--line); }
-.cover b { font: 300 clamp(32px, 4.4vw, 68px)/1 var(--title); color: var(--bright); letter-spacing: -.01em; }
-.cover span { color: var(--muted); text-align: right; max-width: 34ch; font-size: 15px; }
-.close { text-align: center; display: grid; justify-items: center; gap: 36px; }
-.close h2 { font: 300 clamp(56px, 9vw, 150px)/.92 var(--title); letter-spacing: -.025em; color: var(--bright); }
+body { background: #000; }
+.k { font: 500 12px/1 var(--cond); letter-spacing: .32em; color: var(--warm); text-transform: uppercase; margin: 0 0 18px; }
+.serif { font-family: var(--title); font-weight: 300; color: var(--bright); letter-spacing: -.015em; }
+em.w { font-style: italic; color: var(--warm); }
+.ph { position: relative; overflow: hidden; background: #0E0E0D; }
+.ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 30px; border-radius: 999px; border: 1px solid var(--bright); background: var(--bright); color: #000; font: 500 13px/1 var(--cond); letter-spacing: .28em; text-decoration: none; text-transform: uppercase; }
+.btn:hover { background: transparent; color: var(--bright); }
+.c-top { position: relative; height: 100svh; min-height: 600px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; gap: 0; }
+.c-top .ph img { filter: grayscale(1) contrast(1.05); }
+.c-top .ph:nth-child(1) { grid-row: span 2; } .c-top .ph:nth-child(4) { grid-row: span 2; }
+.c-top::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.6), rgba(0,0,0,.25) 35%, rgba(0,0,0,.35) 60%, rgba(0,0,0,.92)); }
+.c-top .in { position: absolute; left: var(--gut); right: var(--gut); bottom: clamp(40px, 8vh, 90px); z-index: 2; max-width: 1100px; }
+.c-top h1 { font-size: clamp(44px, 6.4vw, 104px); line-height: .98; margin: 0; }
+.c-two { display: grid; grid-template-columns: 1fr 1fr; align-items: center; }
+.c-two .ph { aspect-ratio: 4 / 5; }
+.c-two .tx { padding: clamp(40px, 7vw, 120px); }
+.c-two h2 { font-size: clamp(40px, 4.2vw, 66px); line-height: 1; margin: 0 0 22px; }
+.c-two p { font-size: 17px; line-height: 1.75; color: rgba(241,235,223,.75); margin: 0; }
+.c-bel { padding: clamp(80px, 10vw, 140px) var(--gut); max-width: 1500px; margin: 0 auto; }
+.c-bel h2 { font-size: clamp(40px, 4.2vw, 66px); margin: 0 0 40px; }
+.c-bel .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+.c-bel .g div { padding: 26px 26px 26px 0; border-right: 1px solid var(--line); } .c-bel .g div + div { padding-left: 26px; } .c-bel .g div:last-child { border-right: 0; }
+.c-bel b { display: block; font: 300 italic 28px/1 var(--title); color: var(--warm); margin-bottom: 16px; }
+.c-bel h3 { font: 300 28px/1.1 var(--title); color: var(--bright); margin: 0 0 12px; } .c-bel p { margin: 0; color: rgba(241,235,223,.7); line-height: 1.65; }
+.c-svc { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; }
+.c-svc a { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; text-decoration: none; }
+.c-svc a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.88)); }
+.c-svc .ph { position: absolute; inset: 0; }
+.c-svc .t { position: absolute; left: 20px; right: 20px; bottom: 20px; z-index: 2; }
+.c-svc h3 { font: 300 28px/1.05 var(--title); color: var(--bright); margin: 0 0 8px; } .c-svc p { margin: 0; font-size: 14px; color: rgba(241,235,223,.75); line-height: 1.5; }
+.c-cta { text-align: center; padding: clamp(90px, 12vw, 160px) var(--gut); }
+.c-cta h2 { font-size: clamp(54px, 7vw, 110px); line-height: .95; margin: 0 0 30px; }
 @media (max-width: 860px) {
-  .intro, .team { grid-template-columns: 1fr; }
-  .person + .person { padding-left: 0; border-left: 0; }
-  .strip { grid-template-columns: 1fr 1fr; } .strip img:first-child { grid-column: 1 / -1; height: 70vw; } .strip img:nth-child(2) { margin-top: 0; } .strip img { height: 64vw; }
-  .believe { grid-template-columns: 1fr; }
-  .cover li { flex-direction: column; gap: 6px; } .cover span { text-align: left; }
-  .close .cta { width: 100%; justify-content: center; }
+  .c-top { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; } .c-top .ph:nth-child(4) { grid-row: auto; } .c-top .ph:nth-child(n+6) { display: none; }
+  .c-two { grid-template-columns: 1fr; }
+  .c-bel .g { grid-template-columns: 1fr; } .c-bel .g div, .c-bel .g div + div { padding: 22px 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .c-svc { grid-template-columns: 1fr 1fr; } .c-svc a:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .c-svc a:not(:first-child) h3 { font-size: 21px; } .c-svc a:not(:first-child) p { font-size: 12.5px; } .c-svc .t { left: 14px; right: 14px; bottom: 14px; }
 }
+.c-plan { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; border-top: 1px solid var(--line); }
+.c-plan .tx { padding: clamp(60px, 8vw, 130px) clamp(28px, 6vw, 110px); }
+.c-plan h2 { font-size: clamp(40px, 4.2vw, 66px); line-height: 1; margin: 0 0 22px; }
+.c-plan .tx > p { font-size: 17px; line-height: 1.75; color: rgba(241,235,223,.75); margin: 0; max-width: 32em; }
+.c-plan .ph { min-height: 520px; } .c-plan .ph img { filter: grayscale(1) contrast(1.05); }
+.tl { list-style: none; margin: 40px 0 0; padding: 0; position: relative; }
+.tl::before { content: ''; position: absolute; left: 76px; top: 10px; bottom: 10px; width: 1px; background: rgba(232,220,194,.35); }
+.tl li { position: relative; display: grid; grid-template-columns: 76px 1fr; align-items: baseline; padding: 12px 0; }
+.tl li::after { content: ''; position: absolute; left: 72px; top: 50%; width: 9px; height: 9px; margin-top: -4px; border-radius: 50%; background: #000; border: 1px solid var(--warm); }
+.tl time { font: 300 italic 22px/1 var(--title); color: var(--warm); }
+.tl span { padding-left: 28px; font: 500 13px/1.3 var(--cond); letter-spacing: .24em; text-transform: uppercase; color: var(--bright); }
+.tl-note { margin: 18px 0 0; font: 500 11px/1 var(--cond); letter-spacing: .28em; color: var(--muted); }
+@media (max-width: 860px) {
+  .c-plan { grid-template-columns: 1fr; } .c-plan .ph { min-height: 0; aspect-ratio: 4 / 5; order: -1; }
+}
+
 </style>
 </head>
 <body>
 <header class="nav" id="nav">
   <a class="logo" href="./" aria-label="Glaz Studios, home">GLAZ STUDIOS</a>
-  <nav class="links" aria-label="Main"><a href="work">OUR WORK</a><a href="about" aria-current="page">ABOUT</a><a class="book" href="book">BOOKING</a></nav>
+  <nav class="links" aria-label="Main"><a href="about" aria-current="page">ABOUT</a><a class="book" href="book">BOOKING</a></nav>
 </header>
 <main>
-  <section class="ab-hero" aria-labelledby="ab-h">
-    <div class="ph"></div>
-    <p class="kick up" style="--d:.2s"><span class="ch">About us</span><span>Glaz Studios</span></p>
-    <h1 class="up" id="ab-h" style="--d:.35s">Glaz means <em>eye</em>.</h1>
-  </section>
-
-  <section class="sec"><div class="wrap intro">
-    <p class="big" data-reveal>A wedding passes in one day. We are the <em>eye</em> that keeps it.</p>
-    <p class="txt" data-reveal style="--d:.15s">Glaz Studios is a photography and film studio in Cairo. We photograph and film weddings as one team, from the first hour of getting ready to the last song, and we keep what really happened: the people, the light and the feeling of the day.</p>
-  </div></section>
-
-  <section class="wrap" aria-label="One studio, two crafts">
-    <div class="team">
-      <article class="person" data-reveal><p class="role">GLAZ STUDIOS</p><h3>Photography</h3><p>Our photographers work as one team on your day, and every photo is edited by hand in one look, so your whole gallery feels like one story.</p></article>
-      <article class="person" data-reveal style="--d:.12s"><p class="role">GLAZ STUDIOS</p><h3>Film</h3><p>Our cinematographers work side by side with the photographers, from the same plan, so your film and your photos tell the same day.</p></article>
-    </div>
-  </section>
-
-  <section class="sec" aria-hidden="true"><div class="wrap strip">
-    <img loading="lazy" src="media/work/gal-17.jpg" alt="" data-reveal>
-    <img loading="lazy" src="media/work/gal-13.jpg" alt="" data-reveal style="--d:.1s">
-    <img loading="lazy" src="media/work/gal-04.jpg" alt="" data-reveal style="--d:.2s">
-  </div></section>
-
-  <section class="wrap" aria-labelledby="bl-h">
-    <p class="kick" data-reveal><span class="ch">01</span><span>What we believe</span></p>
-    <h2 class="h2" id="bl-h" data-reveal>How we work</h2>
-    <ol class="believe">
-      <li data-reveal><h3>Real, not staged</h3><p>We don’t pose you or ask you to do it again. We catch the moments as they come: the tears, the laughs and the dance floor.</p></li>
-      <li data-reveal style="--d:.1s"><h3>The whole day, start to end</h3><p>From getting ready to the last song, we follow the day as one story, so nothing in between is lost.</p></li>
-      <li data-reveal style="--d:.2s"><h3>One team, one plan</h3><p>You write your day once on your private link. Every photographer and cinematographer works from the same plan.</p></li>
-    </ol>
-  </section>
-
-  <section class="sec" aria-labelledby="cv-h"><div class="wrap">
-    <p class="kick" data-reveal><span class="ch">02</span><span>What we cover</span></p>
-    <h2 class="h2" id="cv-h" data-reveal>Everything your day needs</h2>
-    <ul class="cover">
-      <li data-reveal><b>Photography</b><span>One or two photographers, every photo edited by hand.</span></li>
-      <li data-reveal><b>Cinematography</b><span>Your day cut as a film, with a highlight and the full film.</span></li>
-      <li data-reveal><b>Full coverage in 4K</b><span>Shoulder cameras, crane, drone, wire camera, a live mixer and live streaming.</span></li>
-      <li data-reveal><b>Media coverage</b><span>Photos and clips for your pages while the night is still going.</span></li>
-      <li data-reveal><b>Photo booth</b><span>A corner your guests will queue for.</span></li>
-    </ul>
-  </div></section>
-
-  <section class="sec close" aria-labelledby="cl-h">
-    <p class="kick" data-reveal><span>Bookings</span></p>
-    <h2 id="cl-h" data-reveal>Tell us your date</h2>
-    <a class="cta" href="book" data-reveal style="--d:.2s">CHECK AVAILABILITY</a>
-  </section>
+<section class="c-top"><div class="ph"><img src="media/work/gal-01.jpg" alt="" data-a="top.0" decoding="async"></div><div class="ph"><img src="media/temp/07.jpg" alt="" data-a="top.1" decoding="async"></div><div class="ph"><img src="media/temp/13.jpg" alt="" data-a="top.2" decoding="async"></div><div class="ph"><img src="media/work/gal-11.jpg" alt="" data-a="top.3" decoding="async"></div><div class="ph"><img src="media/temp/00.jpg" alt="" data-a="top.4" decoding="async"></div><div class="ph"><img src="media/temp/16.jpg" alt="" data-a="top.5" decoding="async"></div><div class="in"><p class="k">About us · Glaz means eye</p><h1 class="serif">A wedding passes in one day. We are the <em class="w">eye</em> that keeps it.</h1></div></section>
+<section class="c-two"><div class="ph"><img src="media/work/gal-12.jpg" alt="" data-a="who" loading="lazy" decoding="async"></div><div class="tx"><p class="k">Who we are</p><h2 class="serif">One team, <em class="w">the whole day</em></h2><p>Glaz Studios is a photography and film studio in Cairo. We photograph and film weddings as one team, from the first hour of getting ready to the last song, and we keep what really happened: the people, the light and the feeling of the day.</p></div></section>
+<section class="c-plan"><div class="tx"><p class="k">Your private link</p><h2 class="serif">Your day, <em class="w">hour by hour</em></h2><p>Before the wedding, we plan your day with you on a private link, hour by hour: getting ready, first look, ceremony, entrance, first dance. Every photographer and cinematographer works from the same plan, so nothing is missed.</p>
+<ol class="tl"><li><time>12:00</time><span>Getting ready</span></li><li><time>15:00</time><span>First look</span></li><li><time>17:00</time><span>Ceremony</span></li><li><time>20:00</time><span>Entrance</span></li><li><time>21:00</time><span>First dance</span></li></ol><p class="tl-note">AN EXAMPLE DAY · YOURS IS PLANNED WITH YOU</p></div><div class="ph"><img src="media/work/gal-15.jpg" alt="" data-a="plan" loading="lazy" decoding="async"></div></section>
+<section class="c-bel"><h2 class="serif">How we work</h2><div class="g"><div><b>01</b><h3>Real, not staged</h3><p>We don’t pose you or ask you to do it again. We catch the moments as they come: the tears, the laughs and the dance floor.</p></div><div><b>02</b><h3>The whole day, start to end</h3><p>From getting ready to the last song, we follow the day as one story, so nothing in between is lost.</p></div><div><b>03</b><h3>One team, one plan</h3><p>You write your day once on your private link. Every photographer and cinematographer works from the same plan.</p></div></div></section>
+<section class="c-svc" aria-label="What we cover"><a href="book"><div class="ph"><img src="media/work/gal-05.jpg" alt="" data-a="svc.0" loading="lazy" decoding="async"></div><div class="t"><h3>Photography</h3><p>One or two photographers, every photo edited by hand.</p></div></a><a href="book"><div class="ph"><img src="media/work/film-02.jpg" alt="" data-a="svc.1" loading="lazy" decoding="async"></div><div class="t"><h3>Cinematography</h3><p>Your day cut as a film, with a highlight and the full film.</p></div></a><a href="book"><div class="ph"><img src="media/work/reel-04.jpg" alt="" data-a="svc.2" loading="lazy" decoding="async"></div><div class="t"><h3>Full coverage in 4K</h3><p>Shoulder cameras, crane, drone, wire camera, a live mixer and live streaming.</p></div></a><a href="book"><div class="ph"><img src="media/temp/12.jpg" alt="" data-a="svc.3" loading="lazy" decoding="async"></div><div class="t"><h3>Media coverage</h3><p>Photos and clips for your pages while the night is still going.</p></div></a><a href="book"><div class="ph"><img src="media/temp/05.jpg" alt="" data-a="svc.4" loading="lazy" decoding="async"></div><div class="t"><h3>Photo booth</h3><p>A corner your guests will queue for.</p></div></a></section>
+<section class="c-cta"><p class="k">Bookings</p><h2 class="serif">Tell us your <em class="w">date</em></h2><a class="btn" href="book">Check availability</a></section>
 </main>
 <footer class="foot">
   <a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
   <a href="mailto:info@glazstudios.com">INFO@GLAZSTUDIOS.COM</a>
 </footer>
 <script src="glaz.js" defer></script>
+<script type="module">
+// About: photos chosen in the dashboard (Website → About us) replace the starting ones, place by place
+import { shape, published } from './site-data.js';
+const start = new Map([...document.querySelectorAll('img[data-a]')].map((i) => [i, i.getAttribute('src')]));
+function fill(content) {
+  const A = shape(content).about;
+  start.forEach((src, img) => {
+    const [k, n] = img.dataset.a.split('.');
+    const p = n == null ? A[k] : (A[k] || [])[+n];
+    const want = p && p.src ? p.src : src;
+    if (img.getAttribute('src') !== want) img.src = want;
+  });
+}
+const first = await published();
+fill(first);
+if (new URLSearchParams(location.search).get('preview') === '1') {
+  const ALLOWED = /^https:\/\/(glaz-dashboard\.vercel\.app|dashboard\.glazstudios\.com)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+  addEventListener('message', (e) => { if (ALLOWED.test(e.origin) && e.data && e.data.type === 'glaz-content') fill(e.data.content); });
+  parent.postMessage({ type: 'glaz-ready', content: { ...(first || {}), ...shape(first) } }, '*');
+}
+</script>
+
 </body>
 </html>
