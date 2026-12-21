@@ -275,14 +275,14 @@
 <script type="module" src="book.js"></script>
 <script type="module">
 // The photo on the left: chosen in the dashboard (Website → Booking), or the first photo of the Home wall
-import { shape, published, focusOf } from './site-data.js';
+import { shape, published, focusOf, isBW, BW_FILTER } from './site-data.js';
 function fill(content) {
   const C = shape(content), wall = C.wall.filter((p) => p.src);
   const p = C.booking.photos[0] || wall[0];
   const slot = document.querySelector('#mos i'); slot.textContent = ''; if (!p) return;
   const img = new Image(); img.alt = ''; img.decoding = 'async';
   img.onload = () => img.classList.add('ok');
-  img.src = p.src; img.style.objectPosition = focusOf(p);
+  img.src = p.src; img.style.objectPosition = focusOf(p); img.style.filter = isBW(C.booking.photos[0], false) ? BW_FILTER : '';
   slot.appendChild(img);
 }
 const first = await published();

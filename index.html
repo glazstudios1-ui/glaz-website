@@ -68,7 +68,7 @@ body { position: fixed; inset: 0; }
 </footer>
 
 <script type="module">
-import { shape, published, measure } from './site-data.js';
+import { shape, published, measure, isBW } from './site-data.js';
 import { open as openView } from './viewer.js';
 
 const wall = document.getElementById('wall'), hint = document.getElementById('hint');
@@ -118,12 +118,12 @@ function layout() {
   const next = (c, want) => {        // the next photo for this place: black & white on the first screen, colour elsewhere
     const first = onFirst(c, heights[c]);
     // each black & white photo once; when they run out, colour photos fill the rest of the first screen in black & white
-    if (first && qf < face.length) { const it = pick(face, qf, want); qf++; return { it, bw: true }; }
+    if (first && qf < face.length) { const it = pick(face, qf, want); qf++; return { it, bw: isBW(it, true) }; }
     if (!color.length) return null;
     if (first) {                   // never the same photo twice on the first screen
-      for (let k = 0; k < color.length; k++) { const i = (qc + k) % color.length; if (!seenFirst.has(color[i])) { const it = color[i]; color[i] = color[qc % color.length]; color[qc % color.length] = it; qc++; seenFirst.add(it); return { it, bw: true }; } }
+      for (let k = 0; k < color.length; k++) { const i = (qc + k) % color.length; if (!seenFirst.has(color[i])) { const it = color[i]; color[i] = color[qc % color.length]; color[qc % color.length] = it; qc++; seenFirst.add(it); return { it, bw: isBW(it, false) }; } }
     }
-    const it = pick(color, qc, want); qc++; return { it, bw: first };
+    const it = pick(color, qc, want); qc++; return { it, bw: isBW(it, false) };
   };
   const put = (c, p, h) => { const t = { it: p.it, bw: p.bw, x: c * (colW + gap), y: heights[c], w: colW, h }; out.push(t); heights[c] += h + gap; };
   const nat = (p) => Math.round(colW * (p.it.r || 1.4));   // every photo at its own shape: never cut, never stretched
@@ -154,7 +154,7 @@ function layout() {
       picked.forEach((it) => {
         if (face.includes(it) && face.indexOf(it) >= qf) { const at = face.indexOf(it); face[at] = face[qf]; face[qf] = it; qf++; }
         else { const at = color.indexOf(it), f0 = qc % color.length; color[at] = color[f0]; color[f0] = it; qc++; if (first) seenFirst.add(it); }
-        put(c, { it, bw: first }, Math.round(colW * (it.r || 1.4)));
+        put(c, { it, bw: isBW(it, face.includes(it)) }, Math.round(colW * (it.r || 1.4)));
       });
     }
     heights[c] = flex ? start + bs : T;    // what is left (a few pixels at most) stays black
@@ -337,7 +337,7 @@ async function use(content) {
   // a new random order on every visit, so photos from the same wedding never sit together
   const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   items = mix(C.wall); faceItems = mix(C.face);
-  viewList = [...C.face.map((p) => ({ ...p, bw: true })), ...C.wall];
+  viewList = [...C.face.map((p) => ({ ...p, bw: isBW(p, true) })), ...C.wall.map((p) => ({ ...p, bw: isBW(p, false) }))];
   await measure([...items, ...faceItems, ...C.featured]);
   layout();
 }

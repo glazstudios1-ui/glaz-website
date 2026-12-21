@@ -29,6 +29,7 @@ export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
     const ok = (v) => typeof v === 'string' && /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/.test(v);
     if (ok(x.focus)) p.focus = x.focus;
     if (ok(x.mobileFocus)) p.mobileFocus = x.mobileFocus;
+    if (typeof x.bw === 'boolean') p.bw = x.bw;   // chosen in the dashboard: black & white (true) or colour (false)
     return p;
   }
   return null;
@@ -85,3 +86,7 @@ export function measure(items, wait = 2500) {
 
 // Where to keep a photo in view when it is cut to fit (its focal point), for this screen size
 export const focusOf = (p) => (!p ? '' : (innerWidth < 860 && p.mobileFocus) || p.focus || '');
+
+// Black & white or colour: the photo's own choice, or the place's default when it has none
+export const isBW = (p, byDefault) => (p && typeof p.bw === 'boolean' ? p.bw : byDefault);
+export const BW_FILTER = 'grayscale(1) contrast(1.04)';
