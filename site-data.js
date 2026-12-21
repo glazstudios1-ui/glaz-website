@@ -23,7 +23,14 @@ export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
   if (!isObj(x)) return null;
   const r = Number(x.r) > 0.2 && Number(x.r) < 5 ? Number(x.r) : 0;
   if (x.video) return { video: x.video, small: x.small || '', poster: x.poster || '', full: x.full || x.video, title: x.title || '', r };
-  if (x.src) return { src: x.src, thumb: x.thumb || smallOf(x.src) || x.src, r };
+  if (x.src) {
+    const p = { src: x.src, thumb: x.thumb || smallOf(x.src) || x.src, r };
+    // focal point chosen in the dashboard: the part of the photo that stays in view when it has to be cut
+    const ok = (v) => typeof v === 'string' && /^\d{1,3}(\.\d+)?% \d{1,3}(\.\d+)?%$/.test(v);
+    if (ok(x.focus)) p.focus = x.focus;
+    if (ok(x.mobileFocus)) p.mobileFocus = x.mobileFocus;
+    return p;
+  }
   return null;
 }).filter(Boolean);
 
@@ -75,3 +82,6 @@ export function measure(items, wait = 2500) {
     else { const i = new Image(); i.onload = () => { clearTimeout(t); done(i.naturalWidth, i.naturalHeight); }; i.onerror = () => { clearTimeout(t); done(0, 0); }; i.src = it.poster || it.thumb || it.src; }
   }))));
 }
+
+// Where to keep a photo in view when it is cut to fit (its focal point), for this screen size
+export const focusOf = (p) => (!p ? '' : (innerWidth < 860 && p.mobileFocus) || p.focus || '');

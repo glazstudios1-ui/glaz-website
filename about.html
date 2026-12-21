@@ -90,7 +90,7 @@ em.w { font-style: italic; color: var(--warm); }
 <script src="glaz.js" defer></script>
 <script type="module">
 // About: photos chosen in the dashboard (Website → About us) replace the starting ones, place by place
-import { shape, published } from './site-data.js';
+import { shape, published, focusOf } from './site-data.js';
 const start = new Map([...document.querySelectorAll('img[data-a]')].map((i) => [i, i.getAttribute('src')]));
 function fill(content) {
   const A = shape(content).about;
@@ -99,6 +99,7 @@ function fill(content) {
     const p = n == null ? A[k] : (A[k] || [])[+n];
     const want = p && p.src ? p.src : src;
     if (img.getAttribute('src') !== want) img.src = want;
+    img.style.objectPosition = p && p.src ? focusOf(p) : '';
   });
 }
 const first = await published();
