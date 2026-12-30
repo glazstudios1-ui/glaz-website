@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Glaz Studios — Wedding photography & film, Cairo</title>
 <meta name="description" content="Glaz Studios photographs and films weddings in Cairo and across Egypt. One team, the whole day, kept the way it really happened.">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#140805">
 <meta property="og:title" content="Glaz Studios">
 <meta property="og:description" content="Wedding photography and film, Cairo.">
 <meta property="og:image" content="media/site/hero-1-poster.jpg">
@@ -16,335 +16,205 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400&family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Barlow+Condensed:wght@400;500&family=Barlow:wght@300;400&display=swap">
 <link rel="stylesheet" href="glaz.css">
 <style>
+/* Home — a darkroom drying line: prints hang on a cord, the two films hang with them. Drag the line sideways. */
 html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-body { position: fixed; inset: 0; }
+body { position: fixed; inset: 0; background: radial-gradient(ellipse 120% 70% at 50% 0, #3a170e 0, #140805 55%, #050202 100%); -webkit-user-select: none; user-select: none; }
+.nav { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; z-index: 30; }
 
-/* the wall: photos and films in columns, dragged in every direction, never ending */
-#wall { position: fixed; inset: 0; overflow: hidden; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; background: #000; }
-#wall.drag { cursor: grabbing; }
-.t { position: absolute; left: 0; top: 0; background: #0E0E0D; overflow: hidden; will-change: transform; contain: strict; }
-.t img, .t video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s ease; pointer-events: none; }
-.t.ok img, .t.ok video { opacity: 1; }
-.t.bw img { filter: grayscale(1) contrast(1.04); }
-.t.f { background: #000; }
-.t.f::before { content: ''; position: absolute; left: 50%; top: 50%; z-index: 2; width: 58px; height: 58px; margin: -29px 0 0 -29px; border: 1px solid rgba(241,235,223,.75); border-radius: 50%; background: rgba(0,0,0,.2); opacity: 0; transition: opacity .3s; }
-.t.f::after { content: ''; position: absolute; left: 50%; top: 50%; z-index: 3; margin: -9px 0 0 -5px; border-left: 15px solid #F1EBDF; border-top: 9px solid transparent; border-bottom: 9px solid transparent; opacity: 0; transition: opacity .3s; }
-.t.f:hover::before, .t.f:hover::after { opacity: 1; }
-.t.v::after { content: ''; position: absolute; right: 8px; bottom: 8px; width: 0; height: 0; border-left: 8px solid rgba(255,255,255,.85); border-top: 5px solid transparent; border-bottom: 5px solid transparent; filter: drop-shadow(0 0 3px rgba(0,0,0,.6)); }
+#room { position: fixed; inset: 0; touch-action: none; cursor: grab; }
+#room.drag { cursor: grabbing; }
+#cord { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.pr { position: absolute; left: 0; top: 0; transform-origin: 50% 0; will-change: transform; }
+.pr .pg { position: absolute; left: 50%; top: -16px; width: 11px; height: 30px; margin-left: -5.5px; border-radius: 2px; background: linear-gradient(90deg, #6b4a2c, #9a7148 45%, #6b4a2c); box-shadow: 0 2px 3px #0008; z-index: 2; }
+.pr .pp { background: #efe9dd; padding: 9px 9px 30px; box-shadow: 0 22px 40px rgba(0,0,0,.6), 0 2px 0 rgba(0,0,0,.2); }
+.pr .im { position: relative; background: #d9d2c4; overflow: hidden; }
+.pr img, .pr video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .4s ease; }
+.pr .im video { position: absolute; inset: 0; }
+.pr.ok img, .pr.ok video { opacity: 1; }
+.pr.bw img, .pr.bw video { filter: grayscale(1) contrast(1.06); }
+.pr .no { position: absolute; left: 12px; bottom: 9px; font: 500 9.5px var(--cond); letter-spacing: .22em; color: #6d655a; }
 
-/* shade at the top and bottom so the words stay readable */
-.shade { position: fixed; left: 0; right: 0; pointer-events: none; z-index: 5; }
-.shade.top { top: 0; height: calc(170px + env(safe-area-inset-top)); background: linear-gradient(180deg, rgba(0,0,0,.88), rgba(0,0,0,.5) 50%, rgba(0,0,0,0)); }
-.shade.bot { bottom: 0; height: calc(120px + env(safe-area-inset-bottom)); background: linear-gradient(0deg, rgba(0,0,0,.8), rgba(0,0,0,0)); }
-
-.nav { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; z-index: 10; }
-
-.home-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+.say { position: fixed; left: 0; right: 0; bottom: calc(84px + env(safe-area-inset-bottom)); text-align: center; z-index: 20; pointer-events: none; padding: 0 20px; }
+.say p { margin: 0; font: 300 italic clamp(26px, 4vw, 40px)/1.1 var(--title); color: var(--bright); }
+.say small { display: block; margin-top: 12px; font: 500 10.5px var(--cond); letter-spacing: .3em; color: rgba(232,220,194,.7); transition: opacity .6s; }
+.say small.gone { opacity: 0; }
+.home-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; gap: 16px;
   padding: 0 var(--gut) calc(22px + env(safe-area-inset-bottom)); font: 500 12px/1.4 var(--cond); letter-spacing: .24em; color: rgba(241,235,223,.78); }
 .home-foot a { text-decoration: none; color: inherit; } .home-foot a:hover { color: var(--bright); }
-.hint { position: fixed; left: 50%; bottom: calc(64px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 10; pointer-events: none;
-  font: 500 11px/1 var(--cond); letter-spacing: .3em; color: rgba(241,235,223,.7); white-space: nowrap; transition: opacity .6s ease; }
-.hint.gone { opacity: 0; }
-@media (max-width: 860px) {
-  .home-foot { font-size: 11px; letter-spacing: .18em; }
-}
+@media (max-width: 860px) { .home-foot { font-size: 11px; letter-spacing: .18em; } }
 </style>
 </head>
 <body>
-<h1 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Glaz Studios — wedding photography and film in Cairo</h1>
-<div id="wall" aria-label="Our work. Drag to explore, tap a photo to open it." role="region"></div>
-<div class="shade top" aria-hidden="true"></div>
-<div class="shade bot" aria-hidden="true"></div>
-
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Glaz Studios — wedding photography and film in Cairo</h1>
 <header class="nav" id="nav">
   <a class="logo" href="./" aria-label="Glaz Studios, home">GLAZ STUDIOS</a>
   <nav class="links" aria-label="Main"><a href="about">ABOUT</a><a class="book" href="book">BOOKING</a></nav>
 </header>
 
-<p class="hint" id="hint" aria-hidden="true">DRAG TO EXPLORE</p>
+<div id="room" role="region" aria-label="Our work. Drag sideways to look along the line, tap a print to open it."><svg id="cord" aria-hidden="true"><path id="cp" fill="none" stroke="rgba(214,196,160,.55)" stroke-width="1.2"/></svg></div>
+
+<div class="say"><p>Printed, one day at a time.</p><small id="hint">← DRAG THE LINE →</small></div>
 <footer class="home-foot">
   <a href="https://www.instagram.com/glazstudios/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
   <a href="mailto:info@glazstudios.com">INFO@GLAZSTUDIOS.COM</a>
 </footer>
 
 <script type="module">
+// The photos and films come from the dashboard (Website → Home):
+//   Film 1 hangs in the middle when the page opens, the "first screen" photos hang around it,
+//   the "more photos" follow along the line, Film 2 hangs further along. Each photo keeps its own B&W / colour choice.
 import { shape, published, measure, isBW } from './site-data.js';
 import { open as openView } from './viewer.js';
 
-const wall = document.getElementById('wall'), hint = document.getElementById('hint');
+const room = document.getElementById('room'), cp = document.getElementById('cp'), hint = document.getElementById('hint');
 const PREVIEW = new URLSearchParams(location.search).get('preview') === '1';
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mod = (a, n) => ((a % n) + n) % n;
+const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
-let items = [], tiles = [], Wt = 1, colW = 200, gap = 8, vw = 0, vh = 0;
-const S = { x: 0, y: 0, vx: 0, vy: 0, last: 0, touched: 0, dirty: true };
+let C = {}, line = [], viewList = [], tiles = [], total = 1, W = 0, H = 0, cordY = 0;
+const S = { x: 0, v: 0, set: false };
+let drag = null, last = 0, touched = 0;
 
-// ---------- lay the photos out in columns, with the two big films fixed in the middle ----------
-// Every column is made exactly as tall as the others, so the wall can wrap around in every direction.
-let feats = [];
-function layout() {
-  vw = innerWidth; vh = innerHeight;
-  const phone = vw < 700;
-  gap = 0;
-  colW = phone ? Math.round((vw - gap * 2) / 2.55) : Math.round(Math.min(300, Math.max(210, vw / 6.4)));
-  const span = phone ? 2 : 3;
-  const cols = Math.max(span + 3, Math.ceil(vw / (colW + gap)) + 2);
-  Wt = cols * (colW + gap);
-  const c0 = Math.floor((cols - span) / 2);
-  const fw = span * colW + (span - 1) * gap;
-  const heights = new Array(cols).fill(0), out = [];
-  const films = (C.featured || []).slice(0, 2);
-  const y0 = Math.round(vh * (phone ? .55 : .6));
-  // the first screen: what a visitor sees when the page opens (around the first big film)
-  const f0h = films[0] ? Math.round(fw * (films[0].r || .5625)) : 0;
-  const vx0 = films[0] ? c0 * (colW + gap) + fw / 2 - vw / 2 : Math.round(colW * .6);
-  const vy0 = films[0] ? y0 + f0h / 2 - vh / 2 - (phone ? 10 : 0) : Math.round(vh * .15);
-  const m = colW * .35;
-  const onFirst = (c, top) => {
-    if (top > vy0 + vh + m || top + colW * 1.6 < vy0) return false;
-    return [-Wt, 0, Wt].some((d) => { const x = c * (colW + gap) + d; return x < vx0 + vw + m && x + colW > vx0 - m; });
-  };
-  // two piles: black & white for the first screen, colour for everywhere else
-  const face = faceItems.slice(), color = items.length ? items.slice() : [];
-  let qf = 0, qc = 0; const seenFirst = new Set();
-  const pick = (pile, q, want) => {
-    if (want == null) return pile[q % pile.length];
-    let best = 0, bd = 1e9;
-    for (let k = 0; k < Math.min(12, pile.length); k++) { const it = pile[(q + k) % pile.length]; const d = Math.abs(colW * (it.r || 1.4) - want); if (d < bd) { bd = d; best = k; } }
-    const i = (q + best) % pile.length, it = pile[i];
-    if (best > 0) { const tmp = pile[q % pile.length]; pile[q % pile.length] = it; pile[i] = tmp; }
-    return it;
-  };
-  const next = (c, want) => {        // the next photo for this place: black & white on the first screen, colour elsewhere
-    const first = onFirst(c, heights[c]);
-    // each black & white photo once; when they run out, colour photos fill the rest of the first screen in black & white
-    if (first && qf < face.length) { const it = pick(face, qf, want); qf++; return { it, bw: isBW(it, true) }; }
-    if (!color.length) return null;
-    if (first) {                   // never the same photo twice on the first screen
-      for (let k = 0; k < color.length; k++) { const i = (qc + k) % color.length; if (!seenFirst.has(color[i])) { const it = color[i]; color[i] = color[qc % color.length]; color[qc % color.length] = it; qc++; seenFirst.add(it); return { it, bw: isBW(it, false) }; } }
-    }
-    const it = pick(color, qc, want); qc++; return { it, bw: isBW(it, false) };
-  };
-  const put = (c, p, h) => { const t = { it: p.it, bw: p.bw, x: c * (colW + gap), y: heights[c], w: colW, h }; out.push(t); heights[c] += h + gap; };
-  const nat = (p) => Math.round(colW * (p.it.r || 1.4));   // every photo at its own shape: never cut, never stretched
-  const isSpan = (c) => c >= c0 && c < c0 + span;
-  // The columns under the big films must end exactly where a film starts.
-  // Pick the 1–3 next photos whose heights add up closest to the space left (never over it); a few pixels of black may stay.
-  // flex: the first column under a film may end a little above or below T, and the film moves there,
-  // so the other columns can match it exactly with whole photos.
-  const exactFill = (c, T, flex = false) => {
-    while (T - heights[c] > colW * 4.8) { const p = next(c); if (!p) break; put(c, p, nat(p)); }
-    const R = T - heights[c], start = heights[c];
-    const first = onFirst(c, heights[c]);
-    const cand = [];
-    if (first) for (let k = 0; k < face.length - qf; k++) cand.push({ pile: face, i: qf + k });
-    for (let k = 0; k < Math.min(120, color.length); k++) { const i = (qc + k) % color.length; if (!(first && seenFirst.has(color[i]))) cand.push({ pile: color, i }); }
-    const n = cand.length, over = flex ? colW * .8 : 0;
-    let best = [], bs = 0;
-    if (R > (flex ? 0 : colW * .3) && n > 0) {
-      // 0/1 knapsack: which of the next photos add up closest to R (any number of them)
-      const hs = cand.map((o) => Math.round(colW * (o.pile[o.i].r || 1.4)));
-      const top = Math.round(R + over);
-      const by = new Int32Array(top + 1).fill(-1), from = new Int32Array(top + 1).fill(-1); by[0] = 1e6;
-      hs.forEach((h, k) => { for (let v = top; v >= h; v--) if (by[v] === -1 && by[v - h] !== -1 && !(by[v - h] === k)) { by[v] = k; from[v] = v - h; } });
-      let v = -1, bd = 1e9;
-      for (let u = 1; u <= top; u++) if (by[u] !== -1) { const d = Math.abs(R - u); if (d < bd || (d === bd && u <= R)) { bd = d; v = u; } }
-      if (v > 0) { bs = v; for (let u = v; u > 0; u = from[u]) best.push(by[u]); }
-      const picked = best.map((k) => cand[k].pile[cand[k].i]);
-      picked.forEach((it) => {
-        if (face.includes(it) && face.indexOf(it) >= qf) { const at = face.indexOf(it); face[at] = face[qf]; face[qf] = it; qf++; }
-        else { const at = color.indexOf(it), f0 = qc % color.length; color[at] = color[f0]; color[f0] = it; qc++; if (first) seenFirst.add(it); }
-        put(c, { it, bw: isBW(it, face.includes(it)) }, Math.round(colW * (it.r || 1.4)));
-      });
-    }
-    heights[c] = flex ? start + bs : T;    // what is left (a few pixels at most) stays black
-    return heights[c];
-  };
-  // Where can a film (or the end of the film columns) sit so that every column under it ends there with whole photos?
-  // Look at the photos coming next, list every height 1–4 of them can add up to, and pick the spot
-  // near `target` that the most columns can reach exactly.
-  const chooseT = (target) => {
-    for (let c = c0; c < c0 + span; c++) while (target - heights[c] > colW * 3.4) { const p = next(c); if (!p) break; put(c, p, nat(p)); }
-    const first = onFirst(c0, heights[c0]);
-    const hs = [];
-    if (first) for (let k = 0; k < Math.min(20, face.length - qf); k++) hs.push(Math.round(colW * (face[qf + k].r || 1.4)));
-    for (let k = 0; k < Math.min(40 - hs.length, color.length); k++) hs.push(Math.round(colW * (color[(qc + k) % color.length].r || 1.4)));
-    const top = Math.ceil(target + colW * 1.2 - Math.min(...[...Array(span).keys()].map((k) => heights[c0 + k]))) + 2;
-    if (!hs.length || top <= 0) return target;
-    const search = (list) => {
-      const reach = new Uint8Array(top + 1); reach[0] = 1;
-      for (const h of list) for (let v = top; v >= h; v--) if (reach[v - h]) reach[v] = 1;
-      const ok = (v) => v > 0 && v <= top && reach[v] === 1;
-      let best = Math.max(target, Math.max(...[...Array(span).keys()].map((k) => heights[c0 + k]))), bscore = -1, bdist = 1e9;
-      const lo = Math.max(Math.round(target - colW * 1.2), Math.max(...[...Array(span).keys()].map((k) => heights[c0 + k])));
-      for (let T = lo; T <= Math.round(target + colW * 1.2); T++) {
-        let score = 0; for (let c = c0; c < c0 + span; c++) if (ok(T - heights[c]) || T === heights[c]) score++;
-        const d = Math.abs(T - target);
-        if (score > bscore || (score === bscore && d < bdist)) { bscore = score; bdist = d; best = T; }
-      }
-      return [best, bscore];
-    };
-    // first try only shapes there are enough of for every column, so the columns don't compete for one rare photo
-    const count = {}; hs.forEach((h) => { count[h] = (count[h] || 0) + 1; });
-    const shared = []; Object.entries(count).forEach(([h, n]) => { for (let k = 0; k < Math.floor(n / span); k++) shared.push(+h); });
-    const [t1, s1] = search(shared);
-    if (s1 === span) return t1;
-    return search(hs)[0];
-  };
-  feats = [];
-  let y = y0;
-  films.forEach((f, i) => {
-    const fh = Math.round(fw * (f.r || .5625));
-    if (i > 0) y += Math.round(vh * (phone ? .7 : .75));
-    y = chooseT(y);                                   // the film sits where whole photos end
-    for (let c = c0; c < c0 + span; c++) exactFill(c, y);
-    feats.push({ it: f, x: c0 * (colW + gap), y, w: fw, h: fh, feat: true });
-    for (let c = c0; c < c0 + span; c++) heights[c] = y + fh + gap;
-    y += fh + gap;
-  });
-  // the rest of every column, each photo at its own shape
-  const need = Math.max(vh * 1.35 + colW * 2.2, y + vh * (phone ? .8 : .85));
-  for (let c = 0; c < cols; c++) while (heights[c] < need) { const p = next(c); if (!p) break; put(c, p, nat(p)); }
-  // every colour photo shows at least once per visit: add the unused ones to the shortest side column
-  const side = [...Array(cols).keys()].filter((c) => !isSpan(c));
-  while (qc < color.length && side.length) { const c = side.reduce((m, k) => (heights[k] < heights[m] ? k : m), side[0]); const p = next(c); if (!p) break; put(c, p, nat(p)); }
-  // the columns under the films share one length (so the films wrap with them); the others each keep their own
-  const Hs = Math.max(...side.map((c) => heights[c]).concat([need]), ...[...Array(span).keys()].map((k) => heights[c0 + k] + colW * .8));
-  const Hs2 = chooseT(Hs);
-  for (let c = c0; c < c0 + span; c++) exactFill(c, Hs2);
-  const colH = heights.map((h, c) => (isSpan(c) ? Hs2 : h));
+// the order along the line
+function order() {
+  const face = mix(C.face).map((p) => ({ p, bw: isBW(p, true) }));
+  const more = mix(C.wall).map((p) => ({ p, bw: isBW(p, false) }));
+  const [f1, f2] = C.featured;
+  const half = Math.ceil(face.length / 2);
+  const out = [...face.slice(0, half)];
+  if (f1) out.push({ p: f1, film: 1 });
+  out.push(...face.slice(half));
+  const cut = Math.min(more.length, Math.max(3, Math.round(more.length / 2)));
+  out.push(...more.slice(0, cut));
+  if (f2) out.push({ p: f2, film: 2 });
+  out.push(...more.slice(cut));
+  return out;
+}
 
-  wall.textContent = '';
-  tiles = [];
-  [...out, ...feats].forEach((t) => {
-    if (!t.it) return;
+function build() {
+  W = innerWidth; H = innerHeight; const phone = W < 700;
+  cordY = Math.round(H * .2);
+  const hBase = Math.round(H * (phone ? .4 : .44)), gap = phone ? 26 : 44;
+  room.querySelectorAll('.pr').forEach((e) => e.remove());
+  tiles = []; let x = 0, n = 0;
+  line.forEach((o, i) => {
+    const r = o.p.r || (o.p.video ? .5625 : 1.4);
+    const film = !!o.film;
+    const ph = film ? hBase * .95 : hBase * (r > 1 ? 1 : .86);
+    const pw = film ? Math.min(W * (phone ? .88 : .42), ph / r) : ph / r;
+    const w = Math.round(pw + 18), h = Math.round(pw * r);
     const el = document.createElement('div');
-    el.className = 't' + (t.feat ? ' f' : '') + (t.bw ? ' bw' : '');
-    el.style.width = t.w + 'px'; el.style.height = t.h + 'px';
-    t.el = el; t.colH = t.feat ? Hs2 : colH[Math.round(t.x / (colW + gap))]; t.loaded = false; t.vis = false; t.near = true; t.tx = null; t.ty = null;
-    wall.appendChild(el); tiles.push(t);
+    el.className = 'pr' + (o.bw ? ' bw' : '');
+    el.innerHTML = `<i class="pg"></i><div class="pp" style="width:${w}px"><div class="im" style="height:${h}px"></div></div><span class="no">${film ? 'GLAZ · REEL 0' + o.film : String(12 + n++).padStart(2, '0') + 'A'}</span>`;
+    room.appendChild(el);
+    tiles.push({ el, x, w, o, rot0: Math.sin(i * 2.3) * 3, drop: Math.round(Math.abs(Math.sin(i * 1.7)) * 10), ph: i * 1.3, loaded: false, vis: false });
+    x += w + gap;
   });
-  // start with the first big film in the middle of the screen
-  if (!S.started) {
-    const f = feats[0];
-    if (f) { S.x = Math.round(vw / 2 - (f.x + f.w / 2)); S.y = Math.round(vh / 2 - (f.y + f.h / 2) + (phone ? 10 : 0)); }
-    else { S.x = -Math.round(colW * .6); S.y = -Math.round(vh * .15); }
-    S.started = true;
-  }
-  S.dirty = true;
+  total = Math.max(x, W + 400);
+  if (!S.set) { const f = tiles.find((t) => t.o.film === 1) || tiles[0]; if (f) S.x = W / 2 - (f.x + f.w / 2); S.set = true; }
 }
 
 function load(t) {
   t.loaded = true;
-  const it = t.it, el = t.el;
-  if (it.video) {
-    // the poster shows at once; the silent film plays over it once it can
-    if (it.poster) { const p = new Image(); p.alt = ''; p.decoding = 'async'; p.draggable = false; p.onload = () => el.classList.add('ok'); p.src = it.poster; el.appendChild(p); }
+  const box = t.el.querySelector('.im'), p = t.o.p;
+  if (p.video) {
+    if (p.poster) { const im = new Image(); im.alt = ''; im.draggable = false; im.onload = () => t.el.classList.add('ok'); im.src = p.poster; box.appendChild(im); }
     const v = document.createElement('video');
-    v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    v.style.position = 'absolute'; v.style.inset = '0';
-    v.addEventListener('loadeddata', () => el.classList.add('ok'), { once: true });
-    v.src = (innerWidth < 700 && it.small) ? it.small : it.video; el.appendChild(v); t.v = v;
+    v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto';
+    v.addEventListener('loadeddata', () => t.el.classList.add('ok'), { once: true });
+    v.src = (innerWidth < 700 && p.small) ? p.small : p.video; box.appendChild(v); t.v = v;
   } else {
-    const img = new Image(); img.alt = ''; img.decoding = 'async'; img.draggable = false;
-    img.onload = () => el.classList.add('ok');
-    img.src = it.thumb || it.src; el.appendChild(img);
+    const im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false;
+    im.onload = () => t.el.classList.add('ok'); im.src = p.thumb || p.src; box.appendChild(im);
   }
 }
 
-// ---------- draw: move each tile, wrap it around, load what comes near ----------
-function draw() {
-  const m = 220;
+function draw(now) {
+  const sway = Math.max(-9, Math.min(9, -S.v * 5)), pins = [];
   for (const t of tiles) {
-    const tx = mod(t.x + S.x + t.w + gap, Wt) - (t.w + gap);
-    const ty = mod(t.y + S.y + t.h + gap, t.colH) - (t.h + gap);
-    const near = tx < vw + m && tx + t.w > -m && ty < vh + m && ty + t.h > -m;
-    const vis = tx < vw && tx + t.w > 0 && ty < vh && ty + t.h > 0;
+    const x = mod(t.x + S.x + t.w, total) - t.w;
+    const near = x > -t.w - 500 && x < W + 500, vis = x > -t.w && x < W;
     if (near && !t.loaded) load(t);
-    if (tx !== t.tx || ty !== t.ty) { t.el.style.transform = `translate3d(${tx}px,${ty}px,0)`; t.tx = tx; t.ty = ty; }
-    if (near !== t.near) { t.near = near; t.el.style.visibility = near ? '' : 'hidden'; }
-    if (vis !== t.vis) { t.vis = vis; if (t.v) { if (vis && !still) t.v.play().catch(() => {}); else t.v.pause(); } }
+    if (t.v && vis !== t.vis) { if (vis && !still) t.v.play().catch(() => {}); else t.v.pause(); }
+    t.vis = vis;
+    const rot = t.rot0 + sway + (still ? 0 : Math.sin(now / 1400 + t.ph) * .8);
+    t.el.style.transform = `translate3d(${x}px,${cordY + t.drop}px,0) rotate(${rot}deg)`;
+    t.el.style.visibility = near ? '' : 'hidden';
+    if (vis) pins.push([x + t.w / 2, cordY + t.drop]);
   }
+  pins.sort((a, b) => a[0] - b[0]);
+  let d = `M -20 ${cordY - 6}`, px = -20, py = cordY - 6;
+  for (const [x, y] of pins) { d += ` Q ${(px + x) / 2} ${Math.max(py, y) + 16} ${x} ${y}`; px = x; py = y; }
+  d += ` Q ${(px + W + 20) / 2} ${py + 16} ${W + 20} ${cordY - 6}`;
+  cp.setAttribute('d', d);
 }
 
 function frame(now) {
-  const dt = S.last ? Math.min(50, now - S.last) : 16; S.last = now;
+  const dt = last ? Math.min(50, now - last) : 16; last = now;
   if (!drag) {
-    if (Math.abs(S.vx) > .01 || Math.abs(S.vy) > .01) {
-      S.x += S.vx * dt; S.y += S.vy * dt;
-      const f = Math.pow(.94, dt / 16); S.vx *= f; S.vy *= f; S.dirty = true;
-    } else if (!still && now - S.touched > 2600) { S.y -= dt * .018; S.dirty = true; }   // a slow drift while nobody touches it
+    if (Math.abs(S.v) > .01) { S.x += S.v * dt; S.v *= Math.pow(.94, dt / 16); }
+    else if (!still && now - touched > 2600) { S.x -= dt * .02; S.v = 0; }   // a slow drift while nobody touches it
   }
-  if (S.dirty) { draw(); S.dirty = false; }
-  requestAnimationFrame(frame);
+  draw(now); requestAnimationFrame(frame);
 }
 
-// ---------- drag with a finger or the mouse, wheel and trackpad, arrow keys ----------
-let drag = null;
+// drag with a finger or the mouse, the wheel or trackpad, arrow keys
 const goneHint = () => hint.classList.add('gone');
-wall.addEventListener('pointerdown', (e) => {
+room.addEventListener('pointerdown', (e) => {
   if (e.button !== 0) return;
-  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, t: performance.now(), moved: 0, hist: [] };
-  S.vx = S.vy = 0; S.touched = performance.now();
-  wall.setPointerCapture(e.pointerId); wall.classList.add('drag');
+  drag = { id: e.pointerId, x: e.clientX, sx: e.clientX, t: performance.now(), h: [] };
+  S.v = 0; touched = performance.now(); room.setPointerCapture(e.pointerId); room.classList.add('drag');
 });
-wall.addEventListener('pointermove', (e) => {
+room.addEventListener('pointermove', (e) => {
   if (!drag || e.pointerId !== drag.id) return;
-  const dx = e.clientX - drag.x, dy = e.clientY - drag.y, now = performance.now();
-  drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
-  S.x += dx; S.y += dy; S.dirty = true; S.touched = now;
-  drag.hist.push([now, e.clientX, e.clientY]); if (drag.hist.length > 6) drag.hist.shift();
-  if (drag.moved > 30) goneHint();
+  const dx = e.clientX - drag.x, n = performance.now(); drag.x = e.clientX;
+  S.x += dx; S.v = dx / 16 * .6; touched = n;
+  drag.h.push([n, e.clientX]); if (drag.h.length > 6) drag.h.shift();
+  if (Math.abs(e.clientX - drag.sx) > 30) goneHint();
 });
 const end = (e) => {
   if (!drag || e.pointerId !== drag.id) return;
-  const d = drag; drag = null; wall.classList.remove('drag'); S.touched = performance.now();
-  const h = d.hist, now = performance.now();
-  if (h.length > 1 && now - h[h.length - 1][0] < 80) {
-    const a = h[0], b = h[h.length - 1], ms = Math.max(16, b[0] - a[0]);
-    S.vx = Math.max(-4, Math.min(4, (b[1] - a[1]) / ms)); S.vy = Math.max(-4, Math.min(4, (b[2] - a[2]) / ms));
-  }
-  // a tap (not a drag) opens the photo
-  if (e.type === 'pointerup' && d.moved < 8 && now - d.t < 450) {
-    const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList?.contains('t'));
+  const d = drag; drag = null; room.classList.remove('drag'); touched = performance.now();
+  const h = d.h;
+  if (h.length > 1 && performance.now() - h[h.length - 1][0] < 80) { const a = h[0], b = h[h.length - 1]; S.v = Math.max(-3, Math.min(3, (b[1] - a[1]) / Math.max(16, b[0] - a[0]))); } else S.v = 0;
+  if (e.type === 'pointerup' && Math.abs(e.clientX - d.sx) < 8 && performance.now() - d.t < 450) {   // a tap opens the print
+    const hit = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList && el.classList.contains('pr'));
     const t = hit && tiles.find((x) => x.el === hit);
-    if (t) { if (t.feat) openView([t.it], 0); else { const i = t.bw ? C.face.indexOf(t.it) : C.face.length + C.wall.indexOf(t.it); openView(viewList, Math.max(0, i)); } }
+    if (t) {
+      if (t.o.film) openView([t.o.p], 0);
+      else { const i = viewList.findIndex((v) => v.src === t.o.p.src); openView(viewList, Math.max(0, i)); }
+    }
   }
 };
-wall.addEventListener('pointerup', end);
-wall.addEventListener('pointercancel', end);
+room.addEventListener('pointerup', end);
+room.addEventListener('pointercancel', end);
 addEventListener('wheel', (e) => {
   if (e.ctrlKey || document.querySelector('.vw:not([hidden])')) return;
-  e.preventDefault();
-  const k = e.deltaMode === 1 ? 32 : 1;
-  S.x -= (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * k; if (!e.shiftKey) S.y -= e.deltaY * k;
-  S.vx = S.vy = 0; S.dirty = true; S.touched = performance.now(); goneHint();
+  e.preventDefault(); const dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+  S.x -= dx * (e.deltaMode === 1 ? 32 : 1); S.v = 0; touched = performance.now(); goneHint();
 }, { passive: false });
 addEventListener('keydown', (e) => {
   if (document.querySelector('.vw:not([hidden])')) return;
-  const step = { ArrowUp: [0, 120], ArrowDown: [0, -120], ArrowLeft: [120, 0], ArrowRight: [-120, 0] }[e.key];
-  if (step) { S.vx = step[0] / 160; S.vy = step[1] / 160; S.touched = performance.now(); goneHint(); }
+  if (e.key === 'ArrowLeft') { S.v = 1.5; touched = performance.now(); }
+  if (e.key === 'ArrowRight') { S.v = -1.5; touched = performance.now(); }
 });
 let rz = 0;
-addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth - vw) > 40 || Math.abs(innerHeight - vh) > 120) layout(); else { vw = innerWidth; vh = innerHeight; S.dirty = true; } }, 150); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) tiles.forEach((t) => t.v?.pause()); else { tiles.forEach((t) => { t.vis = false; t.tx = null; }); } S.dirty = true; });
-setTimeout(goneHint, 7000);
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (Math.abs(innerWidth - W) > 40 || Math.abs(innerHeight - H) > 120) build(); }, 150); });
+document.addEventListener('visibilitychange', () => { tiles.forEach((t) => { if (t.v) { if (document.hidden) t.v.pause(); t.vis = false; } }); });
+setTimeout(goneHint, 8000);
 
-// ---------- content: starting photos, or what is published from the dashboard ----------
-let C = {}, faceItems = [], viewList = [];
+// content: what is published from the dashboard (or the starting photos)
 async function use(content) {
   C = shape(content);
-  // a new random order on every visit, so photos from the same wedding never sit together
-  const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  items = mix(C.wall); faceItems = mix(C.face);
-  viewList = [...C.face.map((p) => ({ ...p, bw: isBW(p, true) })), ...C.wall.map((p) => ({ ...p, bw: isBW(p, false) }))];
-  await measure([...items, ...faceItems, ...C.featured]);
-  layout();
+  line = order();
+  viewList = line.filter((o) => !o.film).map((o) => ({ ...o.p, bw: o.bw }));
+  await measure([...C.face, ...C.wall, ...C.featured]);
+  build();
 }
 await use(await published());
 requestAnimationFrame(frame);
 
-// Inside the dashboard (Website): show changes before they are published
 if (PREVIEW) {
   const ALLOWED = /^https:\/\/(glaz-dashboard\.vercel\.app|dashboard\.glazstudios\.com)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
   addEventListener('message', (e) => {
