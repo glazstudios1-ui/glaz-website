@@ -61,8 +61,7 @@ body { position: fixed; inset: 0; background: radial-gradient(ellipse 120% 70% a
 
 <script type="module">
 // The photos and films come from the dashboard (Website → Home):
-//   Film 1 is the first print when the page opens, the "prints around Film 1" follow in the dashboard's order,
-//   then the "more prints" in a random order, with Film 2 among them. Each photo keeps its own B&W / colour choice.
+//   Film 1 first, then the colour prints, Film 2, then the black & white prints. Each photo keeps its own B&W / colour choice.
 import { shape, published, measure, isBW } from './site-data.js';
 import { open as openView } from './viewer.js';
 
@@ -76,19 +75,17 @@ let C = {}, line = [], viewList = [], tiles = [], total = 1, W = 0, H = 0, cordY
 const S = { x: 0, v: 0, set: false };
 let drag = null, last = 0, touched = 0;
 
-// the order along the line: Film 1 first, then the "prints around Film 1" in the order set in the dashboard
-// (put the best ones first), then the other prints in a new random order on every visit, with Film 2 among them
+// the order along the line: Film 1 first, then every colour print, then Film 2, then every black & white print.
+// Inside each group the "first prints" keep the dashboard's order (best first), the "more prints" change order on every visit.
 function order() {
-  const face = C.face.map((p) => ({ p, bw: isBW(p, true) }));
-  const more = mix(C.wall).map((p) => ({ p, bw: isBW(p, false) }));
+  const all = [...C.face.map((p) => ({ p, bw: isBW(p, true) })), ...mix(C.wall).map((p) => ({ p, bw: isBW(p, false) }))];
+  const colour = all.filter((o) => !o.bw), mono = all.filter((o) => o.bw);
   const [f1, f2] = C.featured;
   const out = [];
   if (f1) out.push({ p: f1, film: 1 });
-  out.push(...face);
-  const cut = Math.min(more.length, Math.max(3, Math.round(more.length / 2)));
-  out.push(...more.slice(0, cut));
+  out.push(...colour);
   if (f2) out.push({ p: f2, film: 2 });
-  out.push(...more.slice(cut));
+  out.push(...mono);
   return out;
 }
 
