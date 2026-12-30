@@ -61,8 +61,8 @@ body { position: fixed; inset: 0; background: radial-gradient(ellipse 120% 70% a
 
 <script type="module">
 // The photos and films come from the dashboard (Website → Home):
-//   Film 1 hangs in the middle when the page opens, the "first screen" photos hang around it,
-//   the "more photos" follow along the line, Film 2 hangs further along. Each photo keeps its own B&W / colour choice.
+//   Film 1 is the first print when the page opens, the "prints around Film 1" follow in the dashboard's order,
+//   then the "more prints" in a random order, with Film 2 among them. Each photo keeps its own B&W / colour choice.
 import { shape, published, measure, isBW } from './site-data.js';
 import { open as openView } from './viewer.js';
 
@@ -76,15 +76,15 @@ let C = {}, line = [], viewList = [], tiles = [], total = 1, W = 0, H = 0, cordY
 const S = { x: 0, v: 0, set: false };
 let drag = null, last = 0, touched = 0;
 
-// the order along the line
+// the order along the line: Film 1 first, then the "prints around Film 1" in the order set in the dashboard
+// (put the best ones first), then the other prints in a new random order on every visit, with Film 2 among them
 function order() {
-  const face = mix(C.face).map((p) => ({ p, bw: isBW(p, true) }));
+  const face = C.face.map((p) => ({ p, bw: isBW(p, true) }));
   const more = mix(C.wall).map((p) => ({ p, bw: isBW(p, false) }));
   const [f1, f2] = C.featured;
-  const half = Math.ceil(face.length / 2);
-  const out = [...face.slice(0, half)];
+  const out = [];
   if (f1) out.push({ p: f1, film: 1 });
-  out.push(...face.slice(half));
+  out.push(...face);
   const cut = Math.min(more.length, Math.max(3, Math.round(more.length / 2)));
   out.push(...more.slice(0, cut));
   if (f2) out.push({ p: f2, film: 2 });
@@ -112,7 +112,8 @@ function build() {
     x += w + gap;
   });
   total = Math.max(x, W + 400);
-  if (!S.set) { const f = tiles.find((t) => t.o.film === 1) || tiles[0]; if (f) S.x = W / 2 - (f.x + f.w / 2); S.set = true; }
+  // the page opens on Film 1, at the start of the line, with the first prints after it
+  if (!S.set) { const f = tiles[0]; if (f) S.x = (phone ? 16 : Math.round(W * .06)) - f.x; S.set = true; }
 }
 
 function load(t) {
