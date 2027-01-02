@@ -48,7 +48,7 @@ body { position: fixed; inset: 0; background: radial-gradient(ellipse 120% 70% a
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Glaz Studios — wedding photography and film in Cairo</h1>
 <header class="nav" id="nav">
   <a class="logo" href="./" aria-label="Glaz Studios, home">GLAZ STUDIOS</a>
-  <nav class="links" aria-label="Main"><a href="about">ABOUT</a><a class="book" href="book">BOOKING</a></nav>
+  <nav class="links" aria-label="Main"><a href="about">ABOUT</a><a href="film">FILM</a><a class="book" href="book">BOOKING</a></nav>
 </header>
 
 <div id="room" role="region" aria-label="Our work. Drag sideways to look along the line, tap a print to open it."><svg id="cord" aria-hidden="true"><path id="cp" fill="none" stroke="rgba(214,196,160,.55)" stroke-width="1.2"/></svg></div>
@@ -61,7 +61,7 @@ body { position: fixed; inset: 0; background: radial-gradient(ellipse 120% 70% a
 
 <script type="module">
 // The photos and films come from the dashboard (Website → Home):
-//   Film 1 first, then the colour prints, Film 2, then the black & white prints. Each photo keeps its own B&W / colour choice.
+//   a film every few prints, colour prints first, then black & white. Each photo keeps its own B&W / colour choice.
 import { shape, published, measure, isBW } from './site-data.js';
 import { open as openView } from './viewer.js';
 
@@ -75,17 +75,20 @@ let C = {}, line = [], viewList = [], tiles = [], total = 1, W = 0, H = 0, cordY
 const S = { x: 0, v: 0, set: false };
 let drag = null, last = 0, touched = 0;
 
-// the order along the line: Film 1 first, then every colour print, then Film 2, then every black & white print.
-// Inside each group the "first prints" keep the dashboard's order (best first), the "more prints" change order on every visit.
+// the order along the line: a film, then a few prints, then a film again, all along the line
+// (Film 1 first; the films are Home's two big films plus the Film page's films).
+// Colour prints come before black & white ones. The "first prints" keep the dashboard's order (best first),
+// the "more prints" change order on every visit.
+const EVERY = 5;   // prints between two films
 function order() {
   const all = [...C.face.map((p) => ({ p, bw: isBW(p, true) })), ...mix(C.wall).map((p) => ({ p, bw: isBW(p, false) }))];
-  const colour = all.filter((o) => !o.bw), mono = all.filter((o) => o.bw);
-  const [f1, f2] = C.featured;
-  const out = [];
-  if (f1) out.push({ p: f1, film: 1 });
-  out.push(...colour);
-  if (f2) out.push({ p: f2, film: 2 });
-  out.push(...mono);
+  const prints = [...all.filter((o) => !o.bw), ...all.filter((o) => o.bw)];
+  const seen = new Set(), films = [];
+  [...C.featured, ...C.films].forEach((f) => { if (f && f.video && !seen.has(f.video)) { seen.add(f.video); films.push(f); } });
+  const out = []; let k = 0;
+  const film = () => { if (!films.length) return; out.push({ p: films[k % films.length], film: (k % films.length) + 1 }); k++; };
+  film();
+  prints.forEach((o, i) => { out.push(o); if ((i + 1) % EVERY === 0 && i < prints.length - 1) film(); });
   return out;
 }
 
@@ -103,7 +106,7 @@ function build() {
     const w = Math.round(pw + 18), h = Math.round(pw * r);
     const el = document.createElement('div');
     el.className = 'pr' + (o.bw ? ' bw' : '');
-    el.innerHTML = `<i class="pg"></i><div class="pp" style="width:${w}px"><div class="im" style="height:${h}px"></div></div><span class="no">${film ? 'GLAZ · REEL 0' + o.film : String(12 + n++).padStart(2, '0') + 'A'}</span>`;
+    el.innerHTML = `<i class="pg"></i><div class="pp" style="width:${w}px"><div class="im" style="height:${h}px"></div></div><span class="no">${film ? 'GLAZ · REEL ' + String(o.film).padStart(2, '0') : String(12 + n++).padStart(2, '0') + 'A'}</span>`;
     room.appendChild(el);
     tiles.push({ el, x, w, o, rot0: Math.sin(i * 2.3) * 3, drop: Math.round(Math.abs(Math.sin(i * 1.7)) * 10), ph: i * 1.3, loaded: false, vis: false });
     x += w + gap;

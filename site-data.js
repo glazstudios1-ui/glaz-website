@@ -37,7 +37,8 @@ export const clean = (list) => (Array.isArray(list) ? list : []).map((x) => {
 
 export const MAX_WALL = 1000, MAX_FACE = 1000;   // no real limit: only the photos on screen are loaded
 export function shape(c) {
-  const out = { about: { top: [], who: null, plan: null, svc: [] }, booking: { photos: [] }, face: [], wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
+  const out = { films: [], about: { top: [], who: null, plan: null, svc: [] }, booking: { photos: [] }, face: [], wall: clean(DEFAULT.wall), featured: clean(DEFAULT.featured), ourwork: { films: clean(DEFAULT.ourwork.films), photos: clean(DEFAULT.ourwork.photos) } };
+  out.films = clean(DEFAULT.ourwork.films);
   if (!isObj(c)) { out.face = out.wall.slice(0, 14); out.wall = out.wall.slice(14); return out; }
   // what the dashboard published is used as it is: no starting photos get mixed in
   if (Array.isArray(c.wall)) out.wall = clean(c.wall).filter((x) => x.src);
@@ -54,6 +55,9 @@ export function shape(c) {
   }
   // Booking page: five photos by place (an empty place takes one from the wall)
   if (isObj(c.booking) && Array.isArray(c.booking.photos)) out.booking.photos = c.booking.photos.slice(0, 5).map((x) => (x ? clean([x]).filter((p) => p.src)[0] || null : null));
+  // Film page: the studio's films, in the dashboard's order (the first is the big one)
+  if (Array.isArray(c.films)) out.films = clean(c.films).filter((f) => f.video);
+  else if (isObj(c.ourwork) && Array.isArray(c.ourwork.films)) out.films = clean(c.ourwork.films).filter((f) => f.video);
   if (isObj(c.ourwork)) {
     if (Array.isArray(c.ourwork.films)) out.ourwork.films = clean(c.ourwork.films);
     if (Array.isArray(c.ourwork.photos) && c.ourwork.photos.length) out.ourwork.photos = clean(c.ourwork.photos);
